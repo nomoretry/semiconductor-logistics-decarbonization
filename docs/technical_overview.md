@@ -242,7 +242,7 @@ PPO − BC = +0.0298 个百分点，配对种子 × 分层情境自助法的近�
 | 相关性不变性 | 768 次审计 | 重排跨 SKU 配对，最优目标最大偏差 1.14e-13 | 当前可分目标下，配对相关性不改变最优值 |
 | 有限追索 | 36 模型 | 18 组表面改善全部由并列最优解释；108 次跨相关性评估遗憾都是 0 | 机制诊断，没有发现需要更准相关性模型或学习策略的决策收益 |
 
-**没有训练滚动 BC/PPO**，因为没有通过质量或计算筛选的教师。历史条件情景树（R1）只做过一次开发试跑，目前暂停。
+**没有训练滚动 BC/PPO**，因为没有通过质量或计算筛选的教师。历史条件情景树（R1）已收尾：160 条新路径上，保留需求配对与打乱配对的成本等效（+0.08%），保留配对的情景树规划器 M1 比现行滚动基线 B1 贵 2.93%、满足率低 3.97 个百分点（排放低 7.1%，因为少发货），见[总结](rolling_tree_summary.md)。决策图问答把同一环境中的每个发运决定拆成相互依赖的题目，用来衡量各类信息对决定的影响，见[数据集](decision_graph_qa.md)、[离线评测](decision_graph_qa_eval.md)和[真实模型评测](decision_graph_qa_llm.md)。
 
 #### 5.3 公告事实抽取（`notice_benchmark/`、`notice_facts/`、`real_notice_eval/`）
 
@@ -575,7 +575,7 @@ PPO − BC = +0.0298 percentage points, approximate 95% interval from a paired s
 | Correlation invariance | 768 audits | Reordering cross-SKU pairings moves the optimal objective by at most 1.14e-13 | Under the current separable objective, pairing correlation does not change the optimal value |
 | Finite recourse | 36 models | All 18 apparent improvements are explained by tied optima; all 108 cross-correlation evaluations have zero regret | A mechanism diagnostic; no decision gain that calls for a better correlation model or a learned policy |
 
-**No rolling BC/PPO was trained**, because no teacher passed a quality or computation screen. The history-conditional scenario tree (R1) has had one development pilot and is paused.
+**No rolling BC/PPO was trained**, because no teacher passed a quality or computation screen. The history-conditional scenario tree (R1) is closed: on 160 fresh paths, keeping demand pairing was cost-equivalent to shuffling it (+0.08%), and the pairing-preserving tree planner M1 cost 2.93% more than the rolling baseline B1 with fill 3.97 points lower (and emissions 7.1% lower from shipping less); see the [summary](rolling_tree_summary.md). Decision graph QA breaks each dispatch decision in the same environment into linked questions to measure how each kind of information affects the decision; see the [dataset](decision_graph_qa.md), [offline evaluation](decision_graph_qa_eval.md) and [model evaluation](decision_graph_qa_llm.md).
 
 #### 5.3 Notice fact extraction (`notice_benchmark/`, `notice_facts/`, `real_notice_eval/`)
 
