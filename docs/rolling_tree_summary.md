@@ -24,7 +24,7 @@
 
 拟合的共同冲击方差约为 0.077。慢线和快线每期分别提供 8 和 4 个质量单位，全期碳预算为 132。首次分歧时，M1 / M2 的慢线满载比例为 60.90% / 57.14%，窗口碳约束取紧比例为 15.04% / 11.28%。B1 每期都会用新需求更新 EWMA 并重规划。这些结果说明比较发生在已有反馈和共享约束的系统。各因素对成本差的独立贡献仍未经测量。
 
-证据限于一个合成环境，每路径一个规划采样种子，未独立验证。项目另一模块用 SciPy 1.17.0 的 HiGHS 复现了预处理返回错误最优与误报不可行，本研究沿用开启预处理的设置，个别首期动作和实质性分析中的目标超额可能受影响。环境对已执行动作独立记账。若动作受求解影响，轨迹仍会随之变化。复现记录见决策图问答数据集的修订说明（`docs/decision_graph_qa_protocol_amendment.md`，在该数据集的分支上）。
+证据限于一个合成环境，每路径一个规划采样种子，未独立验证。项目另一模块用 SciPy 1.17.0 的 HiGHS 复现了预处理返回错误最优与误报不可行，本研究沿用开启预处理的设置，个别首期动作和实质性分析中的目标超额可能受影响。环境对已执行动作独立记账。若动作受求解影响，轨迹仍会随之变化。复现记录见决策图问答数据集的[修订说明](decision_graph_qa_protocol_amendment.md)。
 
 R1 在本环境收尾。若重启，先在独立校准的环境中预登记相同的参考线，再检验成本区间能否支持至少 2% 的节约，同时满足率下降不超过 0.5 个百分点、排放增加不超过 2%。
 
@@ -50,6 +50,6 @@ The same paths gave a second negative result: both scenario-tree planners did wo
 
 The fitted common-shock variance was about 0.077. Slow and fast capacity were 8 and 4 mass units per period, with an episode carbon budget of 132. At first divergence, M1 / M2 filled the slow route on 60.90% / 57.14% of pairs, and used their full window carbon allowance on at least one leaf on 15.04% / 11.28%. B1 updated its EWMA forecast and replanned each period. These quantities describe a system with feedback and shared constraints. Their separate contributions to the cost difference were unmeasured.
 
-The evidence covers one synthetic environment and one planning seed per path, and awaits independent validation. Elsewhere in the project HiGHS in SciPy 1.17.0 reproduced incorrect optima and false infeasibility with presolve enabled. This study retained presolve, which could affect individual first actions and objective excesses in the materiality analysis. The environment independently calculates realized cost given the actions actually executed. A change in the solver-selected action can still change the trajectory. The reproductions are recorded in the decision graph dataset's amendment note (`docs/decision_graph_qa_protocol_amendment.md`, on that dataset's branch).
+The evidence covers one synthetic environment and one planning seed per path, and awaits independent validation. Elsewhere in the project HiGHS in SciPy 1.17.0 reproduced incorrect optima and false infeasibility with presolve enabled. This study retained presolve, which could affect individual first actions and objective excesses in the materiality analysis. The environment independently calculates realized cost given the actions actually executed. A change in the solver-selected action can still change the trajectory. The reproductions are recorded in the decision graph dataset's [amendment note](decision_graph_qa_protocol_amendment.md).
 
 R1 closes for this environment. A future study should preregister the same reference thresholds in an independently calibrated environment, then test whether the cost interval supports at least 2% savings with a fill decline no greater than 0.5 percentage points and an emissions increase no greater than 2%.
