@@ -23,7 +23,8 @@
 | [公告检索](docs/notice_retrieval.md)（`planning_agent/retrieval.py`） | 在 24 条真实船公司公告摘录上做 BM25 检索，带中英术语表；给出出处，列出缺失信息 | 可逐字复算的开发检查 |
 | [规划 Agent](docs/planning_agent.md)（`planning_agent/`） | 模型在 8 个经校验的工具中选择；每个数字都和工具结果核对；有普通循环和 LangGraph 两个版本；规则 Agent 作为基线 | 两轮真实模型调用评测，离线回放 |
 | [实时调用安全](docs/live_model_safety.md)（`planning_agent/spending.py`、`llm.py`） | 限额在请求前生效，密钥保护，网页付费模式默认关闭，证据标明真实、本机、回放或模拟 | 本机假服务测试 |
-| 研究实验 | 公告抽取、有预算的查询规划（BC/PPO）、未知需求下的滚动库存 | 归档证据和 `verify` 命令；多项在 CI 中重新执行 |
+| [决策图问答](docs/decision_graph_qa.md)（`decision_graph_qa/`） | 把每个滚动发运决定拆成 31 道相互依赖的中英文题（感知 → 预测 → 规划 → 本期发运 → 窗口计划），答案由参照规划器算出；三种上下文、每次去掉一类信息的检验，以及真实模型调用的试点 | SHA256 清单、`verify` 和抽样重解；评测和试点都能不求解、不调用模型地复算 |
+| 研究实验 | 公告抽取、有预算的查询规划（BC/PPO）、未知需求下的滚动库存、历史条件情景树 | 归档证据和 `verify` 命令；多项在 CI 中重新执行 |
 
 ## 架构
 
@@ -57,6 +58,9 @@ Agent 决定调用哪些工具，所有数字都由求解器算出。早期研�
 | 公告抽取，400 条合成留出公告 | 固定模型 400/400；冻结规则 204/400 | [结果](docs/results/api_test.md)；合成数据。真实数量案例 7/8 对 6/8，参考答案未经复核 |
 | 查询策略，冻结千题，5 个种子 | 平均遗憾 BC 3.1179%、PPO 3.1477%；PPO−BC +0.0298 个百分点，95% 区间 [−0.1817, +0.2540]。两步搜索 0.6309%，迭代 DP 0.0528% | [结果](docs/query_final_results.md)；**PPO 没有稳定收益** |
 | 未知需求滚动库存 | 情景 MPC 成本 282.24，base-stock 330.62，排放更高。更灵敏的预测成本 +7.19%、+8.48%；负二项 +2.06%，区间跨零 | [基线](docs/rolling_inventory_results.md)、[预测](docs/rolling_forecast_results.md)、[分布](docs/rolling_distribution_results.md)；**没有训练滚动 BC/PPO** |
+| 需求关联能否改善滚动发运：历史条件情景树，160 条新合成路径 | 保留同期需求配对（M1）而不是打乱配对（M2），133/160 条路径的发运决定有变化，成本却没有变化：M1−M2 +0.205（+0.08%），95% 区间 [−1.662, +2.071]，落在事前定的 2% 范围内，判为等效。满足率和排放的区间都跨零。情景树规划器 M1 不如现行滚动基线 B1：成本 +2.93%，满足率低 3.97 个百分点，排放低 7.1%（少发货的结果） | [总结](docs/rolling_tree_summary.md)；单一合成环境，每条路径一个规划种子；**负结果**，这项研究已收尾 |
+| 哪些信息会改变滚动发运决定：决策图问答，352 张 test 图，每次去掉一类信息，不调用模型 | 按固定份额给各 SKU 分运力和碳额度、各自规划，代价最大：成本 +9.45 [4.19, 15.65]，满足率低 2.29 个百分点。忽略在途货物使排放增加 1.33 [0.68, 2.05]。用按期数摊分的预算代替实际剩余碳预算，22/352 个动作不可行。用长期均值代替滚动预测，计划超额升高（+6.90），实际成本没有变差（−3.05 [−7.75, 0.39]） | [离线评测](docs/decision_graph_qa_eval.md)；单一合成环境，仿真单位，95% 整群 bootstrap 区间 |
+| 大模型能否回答发运题：32 张试点图 × 3 种上下文，gpt-6.2-sol `max`，真实调用 | 每种上下文的本期发运都是 32/32 最优（精确 95% 下界 89.1%），上下文不影响对错。合计 US$4.62；每个决定 0.04–0.06 美元、约 1–1.5 分钟，参照规划器只要 0.016 秒。第一版题目没有写规划规则，已停用 | [真实模型评测](docs/decision_graph_qa_llm.md)；小规模合成实例，一个模型，英文题，每题一次；题目文字待人工复核 |
 
 未通过的筛选和负结果都保留在结果文档里。
 
@@ -84,6 +88,7 @@ python -m streamlit run planning_agent/app.py            # 同样的步骤，在
 - **[技术总览](docs/technical_overview.md)**：背景、架构、数学模型、Agent 设计、强化学习和预测研究、实验与局限。
 - **[研究设计](docs/research_design.md)**和**[研究说明](docs/research_guide.md)**：各研究的问题、验收和证据。
 - **[Agent 评测 v2](docs/results/planning_agent_v2.md)**及其[协议](benchmarks/planning_agent_v2/PROTOCOL.md)。
+- **滚动发运研究**：[需求关联是否改善滚动发运](docs/rolling_tree_summary.md)（情景树，五个阶段）；决策图问答的[数据集](docs/decision_graph_qa.md)、[离线评测与信息价值](docs/decision_graph_qa_eval.md)和[真实模型评测](docs/decision_graph_qa_llm.md)。
 - **[全部文档](docs/README.md)**，按用途分组。
 
 可分享的图、动画和 PDF 备忘录由 `python scripts/export_presentation.py` 生成（见使用手册）。**在线演示待部署**：目前没有公开链接。
@@ -98,6 +103,10 @@ make verify-final    # 复算一项归档研究；全部 verify 命令见研究�
 python -m planning_agent replay            # 用 LangGraph 回放录制的模型运行，不调用模型
 python -m planning_agent eval-v2 verify    # 重新评分保存的评测运行并核对哈希，不调用模型
 python -m planning_agent eval-followup verify    # 核对修正评分和 A04 复测，不调用模型
+python -m rolling_tree verify5             # 从保存的台账复算情景树闭环检验，不求解，约 6 分钟
+python -m decision_graph_qa verify --data benchmark_results/decision_graph_qa_v1          # 880 张图、哈希与 Schema，不求解
+python -m decision_graph_qa verify-eval --out benchmark_results/decision_graph_qa_eval_v1  # 复算离线评测，不求解
+python -m decision_graph_qa llm-prompts replay   # 从保存的证据复算模型试点，不调用模型
 ```
 
 默认检查都不调用模型 API。没有 Make 时，运行[命令参考](docs/commands.md)中的 Python 命令。
@@ -108,7 +117,7 @@ python -m planning_agent eval-followup verify    # 核对修正评分和 A04 复
 - 各研究线分别评估，没有跨研究线的端到端验证。
 - 评测题目由同一作者编写，真实公告的参考答案为暂定标注，未经人工复核。这里没有任何结果经过独立验证。
 - 流程的 `live` 模式没有用真实模型完整跑过（评测直接调用 LangGraph Agent）。Streamlit 网页已实现，待部署。
-- 任务完成率不等于物流决策收益，后者没有测量。
+- 规划 Agent 的任务完成率不等于物流决策收益，后者在那里没有测量。决策图问答的评测测了每个发运回答的实际成本、满足率和排放。
 - CI 只在 Ubuntu、Python 3.12 上运行。Windows 上全量测试有 17 个已知失败，都在冻结模块里；macOS 未验证。没有打标签的 Release，部分较早的文档只有中文。
 - 实例最大 26,065 个变量，0/1 变量很少；没有商业求解器对比，也没有分解方法。
 
