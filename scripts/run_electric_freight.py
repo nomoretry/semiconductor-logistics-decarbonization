@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import multiprocessing
 import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -136,7 +137,9 @@ def run(workers: int) -> dict[str, Any]:
                      "overrides": normal["overrides"], "congested_weeks": normal["congested_weeks"]})
     equipment = (first["accounting"] or {}).get("equipment")
     todo = [job for job in jobs(protocol, equipment) if job["id"] != first["id"]]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    # Spawned workers on every platform: the first solve above leaves solver threads running, and forking a process
+    # that runs threads can deadlock the child. The recorded runs were made on Windows, where spawn is the only method.
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         results = [first, *pool.map(run_one, todo)]
     return {"cargo": cargo, "bridge": bridge, "results": results}
 

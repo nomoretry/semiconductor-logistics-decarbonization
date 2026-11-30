@@ -26,6 +26,7 @@ Reported quantities, all with intervals from the MIP gaps:
 from __future__ import annotations
 
 import json
+import multiprocessing
 from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
@@ -86,7 +87,10 @@ def decompose(config: dict[str, Any], scenarios: Sequence[Scenario], *, determin
         raise ValueError(f"the deterministic scenario '{deterministic}' is not among the scenarios")
     by_name = {s.name: s for s in scenarios}
     others = [s for s in scenarios if s.name != deterministic]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    # Spawned workers on every platform. On Linux CI this pool hung until the job was cancelled, right after Python
+    # warned that fork() was called from a multi-threaded process (HiGHS keeps worker threads after a solve), so a
+    # fork deadlock is the likely cause. The recorded runs were made on Windows, where spawn is the only start method.
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         det = pool.submit(_solve_job, (config, by_name[deterministic], None, options, start, replay_scenario)).result()
         log(f"perfect information {deterministic}: {det['status']} {det.get('objective_usd')} "
             f"gap {det['stats']['mip_gap']}")

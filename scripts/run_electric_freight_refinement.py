@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -39,7 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
-    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+    # Spawned workers on every platform, as on Windows where the recorded runs were made (see run_electric_freight).
+    with ProcessPoolExecutor(max_workers=args.workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         results = list(pool.map(run_one, jobs()))
     summary = {"refinement_sha256": sha256(REFINEMENT), "rows": [row(r) for r in results]}
     path = RESULTS / "refinement_summary.json"

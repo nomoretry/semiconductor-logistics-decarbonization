@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -37,6 +38,9 @@ from electric_freight.fleet_accounting import audit_plan, evaluate_horizon  # no
 PROTOCOL = ROOT / "benchmarks" / "electric_freight_v2" / "protocol.json"
 SUPPLEMENT = PROTOCOL.with_name("protocol_supplement_1.json")
 RESULTS = ROOT / "benchmark_results" / "electric_freight_v2"
+# Worker processes are spawned on every platform, as on Windows where the recorded runs were made; forking a process
+# that already runs solver threads can deadlock the child (see electric_freight/stochastic.py).
+SPAWN = multiprocessing.get_context("spawn")
 
 
 def sha256(path: Path) -> str:
@@ -273,7 +277,7 @@ def run_group(jobs: list[dict[str, Any]], workers: int, version: str, *, only: l
     else:
         todo = [j for j in jobs if j.get("last", f"{j['id']}/{j['plans'][-1]}") not in done]
     print(f"{len(todo)} of {len(jobs)} jobs to run, code {version}", flush=True)
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    with ProcessPoolExecutor(max_workers=workers, mp_context=SPAWN) as pool:
         futures = {pool.submit(run_job, job): job for job in todo}
         for future in as_completed(futures):
             rows = future.result()
@@ -437,7 +441,7 @@ def main(argv: list[str] | None = None) -> int:
         finished = json.loads(checkpoint.read_text(encoding="utf-8")) if checkpoint.exists() else {}
         todo = [i for i in items if f"horizon/{i[0]}/{'free' if i[3] else 'fixed'}" not in finished]
         print(f"{len(todo)} horizon checks to run, code {version}", flush=True)
-        with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        with ProcessPoolExecutor(max_workers=args.workers, mp_context=SPAWN) as pool:
             for row in pool.map(run_horizon, todo):
                 row["code_version"] = version
                 finished[row["id"]] = row
