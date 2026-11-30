@@ -23,7 +23,8 @@ The two cases, [ASML-inspired spare parts](asml/README.md) and [Marvell-inspired
 | [Notice retrieval](docs/notice_retrieval.md) (`planning_agent/retrieval.py`) | BM25 over 24 real carrier-notice excerpts with a Chinese-English glossary; cites sources and lists missing information | Exactly reproducible development check |
 | [Planning agent](docs/planning_agent.md) (`planning_agent/`) | A model chooses among eight validated tools; every number is checked against tool results; plain loop and LangGraph versions; a rule agent as baseline | Two evaluations with real model calls, offline replay |
 | [Live-call safety](docs/live_model_safety.md) (`planning_agent/spending.py`, `llm.py`) | Limits applied before each request, key protection, a paid web mode closed by default, evidence labelled real, local, replay or simulated | Tests against a local fake server |
-| Research studies | Notice extraction, budgeted query planning with BC/PPO, rolling inventory under unknown demand | Archived evidence with `verify` commands; several re-executed in CI |
+| [Decision graph QA](docs/decision_graph_qa.md) (`decision_graph_qa/`) | Turns each rolling dispatch decision into 31 linked bilingual questions (perception → prediction → planning → current dispatch → window plan) answered by a reference planner; three context modes, tests that remove one kind of information, and a pilot with real model calls | SHA256 manifest, `verify` and sampled re-solves; the evaluation and the pilot replay without solving or calling a model |
+| Research studies | Notice extraction, budgeted query planning with BC/PPO, rolling inventory under unknown demand, history-conditional scenario trees | Archived evidence with `verify` commands; several re-executed in CI |
 
 ## Architecture
 
@@ -57,6 +58,9 @@ The agent decides which tools to call; the solver computes every number. The ear
 | Notice extraction, 400 synthetic hold-out notices | Fixed model 400/400; frozen rules 204/400 | [Results](docs/results/api_test.md); synthetic. Real quantity cases: 7/8 vs 6/8 with unreviewed references |
 | Query policies, 1,000 frozen contexts, five seeds | Mean regret BC 3.1179%, PPO 3.1477%; PPO−BC +0.0298 pp, 95% interval [−0.1817, +0.2540]. Two-step search 0.6309%, iterative DP 0.0528% | [Results](docs/query_final_results.md); **PPO shows no stable gain** |
 | Rolling inventory, unknown demand | Scenario MPC cost 282.24 vs base-stock 330.62, with higher emissions. Faster forecasts cost +7.19%, +8.48%; negative binomial +2.06%, interval spans zero | [Baselines](docs/rolling_inventory_results.md), [forecast](docs/rolling_forecast_results.md), [distribution](docs/rolling_distribution_results.md); **no rolling BC/PPO was trained** |
+| Does demand dependence improve rolling dispatch? History-conditional scenario trees, 160 fresh synthetic paths | Keeping same-period demand pairing (M1) instead of shuffling it (M2) changed decisions on 133/160 paths but not cost: M1−M2 +0.205 (+0.08%), 95% interval [−1.662, +2.071], inside the preregistered 2% margin, so equivalent. The fill and emissions intervals span zero. The tree planner M1 did worse than the rolling baseline B1: cost +2.93%, fill 3.97 points lower, emissions 7.1% lower from shipping less | [Summary](docs/rolling_tree_summary.md); one synthetic environment, one planning seed per path; **a negative result**, and the study is closed |
+| Which information changes a rolling dispatch decision? Decision graph QA, 352 test graphs, one kind of information removed at a time, no model call | Splitting capacity and carbon into fixed per-SKU shares and planning each SKU alone costs most: +9.45 [4.19, 15.65], fill 2.29 points lower. Ignoring goods in transit raises emissions by 1.33 [0.68, 2.05]. A pro-rated budget in place of the actual remaining carbon budget makes 22/352 actions infeasible. The long-run mean in place of the rolling forecast raises the planned excess (+6.90) but not the realised cost (−3.05 [−7.75, 0.39]) | [Offline evaluation](docs/decision_graph_qa_eval.md); one synthetic environment, simulation units, 95% cluster-bootstrap intervals |
+| Can a language model answer the dispatch questions? 32 pilot graphs × 3 contexts, gpt-6.2-sol at `max`, real calls | The current dispatch was optimal in 32/32 graphs in every context (exact 95% lower bound 89.1%), so the context made no difference. USD 4.62 in total; per decision USD 0.04–0.06 and about 1–1.5 minutes, against 0.016 s for the reference planner. The first version of the questions did not state the planning rules and was withdrawn | [Model evaluation](docs/decision_graph_qa_llm.md); small synthetic instances, one model, English questions, one call each; the question text is pending human review |
 
 Failed screens and negative results stay in the result documents.
 
@@ -84,6 +88,7 @@ python -m streamlit run planning_agent/app.py            # the same steps on a l
 - **[Technical overview](docs/technical_overview.md)**: background, architecture, the mathematical model, agent design, the RL and forecasting studies, experiments and limits.
 - **[Research design](docs/research_design.md)** and **[research guide](docs/research_guide.md)**: questions, acceptance and evidence per study.
 - **[Agent evaluation v2](docs/results/planning_agent_v2.md)** and its [protocol](benchmarks/planning_agent_v2/PROTOCOL.md).
+- **Rolling dispatch studies**: [does demand dependence improve rolling dispatch](docs/rolling_tree_summary.md) (scenario trees, five stages); decision graph QA [dataset](docs/decision_graph_qa.md), [offline evaluation and information value](docs/decision_graph_qa_eval.md) and [model evaluation](docs/decision_graph_qa_llm.md).
 - **[All documents](docs/README.md)**, grouped by purpose.
 
 Shareable figures, an animation and a PDF memo come from `python scripts/export_presentation.py` (see the user guide). **The online demo is pending deployment**: no public link exists yet.
@@ -98,6 +103,10 @@ make verify-final    # replay one archived study; the research guide lists all v
 python -m planning_agent replay            # recorded model runs through LangGraph, no model call
 python -m planning_agent eval-v2 verify    # re-score saved evaluation runs and check hashes, no model call
 python -m planning_agent eval-followup verify    # check the corrected scoring and the A04 retest, no model call
+python -m rolling_tree verify5             # recompute the scenario-tree closing test from saved ledgers, no solve, about 6 minutes
+python -m decision_graph_qa verify --data benchmark_results/decision_graph_qa_v1          # 880 graphs, hashes and schema, no solve
+python -m decision_graph_qa verify-eval --out benchmark_results/decision_graph_qa_eval_v1  # recompute the offline evaluation, no solve
+python -m decision_graph_qa llm-prompts replay   # recompute the model pilot from saved evidence, no model call
 ```
 
 No default check calls a model API. Without Make, run the Python commands in the [command reference](docs/commands.md).
@@ -108,7 +117,7 @@ No default check calls a model API. Without Make, run the Python commands in the
 - Research lines are evaluated separately; there is no end-to-end validation across them.
 - Evaluation tasks were written by one author, and real-notice references are provisional and not reviewed by a person. Nothing here has been independently verified.
 - The workflow's `live` mode has not been fully run against a real model (the evaluation calls the LangGraph agent directly). The Streamlit app is built and pending deployment.
-- Task completion is not logistics decision benefit, which is not measured.
+- For the planning agent, task completion is not logistics decision benefit, which is not measured there. The decision graph evaluation does measure the realised cost, fill and emissions of each dispatch answer.
 - CI runs on Ubuntu with Python 3.12 only. On Windows the full test suite has 17 known failures in frozen modules; macOS is not verified. There is no tagged release, and some earlier documents exist in Chinese only.
 - Instances reach 26,065 variables with few binaries; there is no commercial solver comparison and no decomposition method.
 
