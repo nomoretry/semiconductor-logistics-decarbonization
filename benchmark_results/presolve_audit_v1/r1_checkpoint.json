@@ -1,0 +1,120 @@
+{
+  "expected": 10493,
+  "unique": 10493,
+  "on_reference_reproduced": 50,
+  "categories": {
+    "agree": 10419,
+    "time_limited": 35,
+    "tie": 39
+  },
+  "by_purpose": {
+    "A1 fixed": {
+      "agree": 659
+    },
+    "A1 free": {
+      "agree": 708,
+      "time_limited": 6
+    },
+    "M2*:tie": {
+      "agree": 1729,
+      "time_limited": 29,
+      "tie": 2
+    },
+    "M1": {
+      "agree": 1758,
+      "tie": 2
+    },
+    "M2:own": {
+      "agree": 1757,
+      "tie": 3
+    },
+    "M2*:own": {
+      "agree": 1757,
+      "tie": 3
+    },
+    "B1": {
+      "agree": 1891,
+      "tie": 29
+    },
+    "LB": {
+      "agree": 160
+    }
+  },
+  "by_study": {
+    "closing": {
+      "agree": 9052,
+      "time_limited": 29,
+      "tie": 39
+    },
+    "rolling_tree_consensus": {
+      "agree": 953,
+      "time_limited": 4
+    },
+    "rolling_tree_materiality": {
+      "agree": 414,
+      "time_limited": 2
+    }
+  },
+  "max_optimal_objective_difference": 1.0000000258969521e-06,
+  "time_limit_statuses": {
+    "optimal/limited": 19,
+    "limited/limited": 13,
+    "limited/optimal": 3
+  },
+  "scipy_calls": {
+    "on": 50,
+    "off": 10493
+  },
+  "network_calls": [
+    {
+      "id": "marvell/frontier/base/0.001",
+      "side": "on",
+      "pid": 30580,
+      "presolve": "choose",
+      "status": "HighsModelStatus.kOptimal",
+      "seconds": 0.18699999999989814
+    },
+    {
+      "id": "marvell/frontier/base/0.001",
+      "side": "off",
+      "pid": 30580,
+      "presolve": "off",
+      "status": "HighsModelStatus.kOptimal",
+      "seconds": 0.06199999999989814
+    }
+  ],
+  "completed_network_rows": 0,
+  "wall_seconds": {
+    "R1": 2203.9539999999997,
+    "network": 4.485000000000582
+  },
+  "record_lines": 10543,
+  "call_lines": 10545,
+  "sha256": {
+    "records.jsonl": "8e3ed5d6757f0f40a229bc69846c918ce95c6f2dba53bc8098fe08e9a7a41f94",
+    "calls.jsonl": "a8d3ce8714a9ff10324f4a2c6a0e257f1a54ed5777b29e79c1e405f693840c9f",
+    "execution.json": "b985b7ba20bf1bb509ec006bb4951a35cd1ccb6fcf90e78101d8e0dd49dc9280"
+  },
+  "failures": [
+    {
+      "stage": "initial input check",
+      "error": "KeyError: 'sampler_seed'",
+      "source": "LB row 57",
+      "resolution": "Filter by purpose before indexing sampler_seed. All 1760 own/tie pairs and caps subsequently verified."
+    },
+    {
+      "stage": "network original-gap pair serialization",
+      "error": "TypeError: Object of type bool is not JSON serializable",
+      "exit_code": 1,
+      "write_path": [
+        "presolve_audit/network.py:92",
+        "presolve_audit/run.py:37",
+        "presolve_audit/run.py:26",
+        "presolve_audit/run.py:21"
+      ],
+      "completed_pairs": 0,
+      "retained_calls": 2
+    }
+  ],
+  "evidence_revision": "d7627ab7e08ce5d4ffc9a696eeda98ccd6be10c0"
+}
