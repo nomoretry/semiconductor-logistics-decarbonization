@@ -53,6 +53,7 @@ jobs:
         run: |
           python -m decision_graph_qa llm-prompts replay --protocol v3
           python -m decision_graph_qa.llm.info_removal_check --out "$RUNNER_TEMP/dispatch-information"
+          python -m decision_graph_qa.llm.amendment_v3 replay --root benchmark_results/decision_graph_qa_llm_v3/amendment1
 
   component-study:
     runs-on: ubuntu-latest
