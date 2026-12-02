@@ -5,6 +5,7 @@ import json
 import multiprocessing
 import os
 import random
+import tempfile
 import time
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
@@ -14,9 +15,9 @@ from pathlib import Path
 import numpy as np
 
 from presolve_audit import core, evidence, freight, network, tree
-from presolve_audit.core import LOCAL, OUT, ROOT, SPEC, check, classify, decide, guarded_path, reproduction, sha
+from presolve_audit.core import OUT, ROOT, SPEC, check, classify, decide, guarded_path, reproduction, sha
 
-SCRATCH = LOCAL / "execution"
+SCRATCH = None
 
 
 def native_scalar(value):
@@ -37,10 +38,7 @@ def append(path, value):
 
 
 def progress(message):
-    line = datetime.now().astimezone().isoformat() + " SL-C011 " + message
-    print(line, flush=True)
-    with (LOCAL / "PROGRESS.md").open("a", encoding="utf-8") as file:
-        print(line, file=file)
+    print(datetime.now().astimezone().isoformat(), message, flush=True)
 
 
 def emit(row):
@@ -92,7 +90,7 @@ class LayerStop(Exception):
 
 
 class Ledger:
-    def __init__(self, scratch=SCRATCH, prefix=""):
+    def __init__(self, scratch, prefix=""):
         self.scratch, self.prefix = scratch, prefix
         self.rows = []
         self.offsets = {}
@@ -229,11 +227,13 @@ def write_json(name, data):
     guarded_path(OUT, name).write_text(text+"\n", encoding="utf-8", newline="\n")
 
 
-def run(deadline, *, after_r1=False):
+def run(deadline, *, after_r1=False, work_dir=None):
     check(Path.cwd() == ROOT, "worktree")
     layers = [("R1", 10800, 10493, r1), ("network", 1800, 32, networks), ("F1", 9000, 22, fleets)]
     prefix = "continuation_" if after_r1 else ""
-    scratch = LOCAL / (prefix + "execution")
+    base = Path(work_dir) if work_dir is not None else Path(tempfile.gettempdir()) / "presolve_audit"
+    scratch = base.resolve() / (prefix + "execution")
+    check(not scratch.resolve().is_relative_to(OUT.parent.resolve()), "scratch inside benchmark_results")
     ledger = Ledger(scratch, prefix)
     execution, spent = {}, 0
     if after_r1:
@@ -295,13 +295,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["run", "resume-after-r1", "verify"])
     parser.add_argument("--overall-deadline", help="ISO timestamp, including offset, of the eight-hour deadline")
+    parser.add_argument("--work-dir", type=Path, help="worker directory parent (default: system temp/presolve_audit)")
     args = parser.parse_args()
     if args.command == "verify":
         print(json.dumps(evidence.verify(), indent=2, ensure_ascii=False))
     elif not args.overall_deadline:
         parser.error("run requires --overall-deadline")
     else:
-        run(args.overall_deadline, after_r1=args.command == "resume-after-r1")
+        run(args.overall_deadline, after_r1=args.command == "resume-after-r1", work_dir=args.work_dir)
 
 
 if __name__ == "__main__":

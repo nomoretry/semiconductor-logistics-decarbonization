@@ -1,7 +1,24 @@
 """Static network objects, common derived inputs and claim intervals."""
+import numpy as np
+
 from presolve_audit.core import ROOT, Capture, check, checked_call, decide, fingerprint, read, side
 
 SOURCE = ROOT / "benchmark_results/network_planning/results.json"
+
+
+def vector_differences(on, off):
+    """Compare every coordinate of Plan.solution, including sparse implicit zeros."""
+    check(on.keys() == off.keys(), "network solution components")
+    differences = {}
+    for key, a in on.items():
+        b = off[key]
+        if isinstance(a, dict):
+            delta = max((abs(a.get(i, 0) - b.get(i, 0)) for i in a.keys() | b.keys()), default=0.0)
+        else:
+            check(a.shape == b.shape, "network solution shape: " + key)
+            delta = np.max(np.abs(a - b), initial=0.0)
+        differences[key] = float(delta)
+    return differences
 
 
 def objects(name, net):
@@ -9,7 +26,7 @@ def objects(name, net):
     return [*cases, "frontier/base", "frontier/75", "RP", *["WS/" + sc.name for sc in net.scenarios()], "EEV"]
 
 
-def run(name, gap, derived, cases=None, *, emit):
+def run(name, gap, derived, cases=None, *, emit, vectors_only=False):
     from network_planning.analysis import plan_row
     from network_planning.data import build_network
     from network_planning.model import solve
@@ -18,6 +35,7 @@ def run(name, gap, derived, cases=None, *, emit):
     saved = read(SOURCE)["networks"][name]
     base = gap == 0.001
     for case in objects(name, net) if cases is None else cases:
+        solutions = {}
         result = dict(id=name + "/" + case, layer="network", gap=gap, interval=base)
         opts = dict(mip_gap=gap, time_limit=600 if not base else 60)
         scenarios = [net.scenario("normal", 1.0)]
@@ -58,6 +76,7 @@ def run(name, gap, derived, cases=None, *, emit):
                                 raw_status=plan.status, mip_gap=plan.stats["mip_gap"], calls=capture.calls,
                                 issues=plan.issues, error="network accounting issues" if plan.issues else None)
             if plan.feasible:
+                solutions[mode] = plan.solution
                 result[mode]["kpis"] = plan_row(plan)
                 if case == "frontier/base":
                     e0 = plan.metrics["emissions_t"]
@@ -89,7 +108,13 @@ def run(name, gap, derived, cases=None, *, emit):
                     raise RuntimeError(f"network archived metrics failed: {name}/{case}/{checks}")
             if not base and (plan.stats["mip_gap"] is None or plan.stats["mip_gap"] > gap):
                 result["interval"] = True
-        emit(decide(result, capture))
+        if solutions.keys() == {"on", "off"}:
+            result["component_max_abs_diff"] = vector_differences(solutions["on"], solutions["off"])
+        if vectors_only:
+            check("component_max_abs_diff" in result, "missing feasible network plan")
+            emit(result)
+        else:
+            emit(decide(result, capture))
     return derived
 
 
@@ -112,14 +137,16 @@ def claims(rows):
                     ub, lb, ref, low = a["objective"], a["dual_bound"], b["objective"], b["dual_bound"]
                     if None in (ub, lb, ref, low):
                         break
+                    lb, low = min(lb, ub), min(low, ref)
                     if metric == "VSS":
                         value, interval = ub-ref, [lb-ref, ub-low]
                     else:
                         value, interval = 100*(ub/ref-1), [100*(lb/ref-1), 100*(ub/low-1)]
                     out[mode] = dict(point=value, interval=interval)
                 if "off" in out:
-                    on, off = out["on"]["interval"], out["off"]["interval"]
-                    out["overlap"] = max(on[0], off[0]) <= min(on[1], off[1])
+                    if points[numer]["interval"] or points[denom]["interval"]:
+                        on, off = out["on"]["interval"], out["off"]["interval"]
+                        out["overlap"] = max(on[0], off[0]) <= min(on[1], off[1])
                     out["delta"] = out["off"]["point"]-out["on"]["point"]
                     results.append(out)
     return results

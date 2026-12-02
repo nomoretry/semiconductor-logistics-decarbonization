@@ -5,7 +5,8 @@
       "paired_settings": 10493,
       "classifications": {
         "agree": 10419,
-        "time_limited": 35,
+        "time_limited": 10,
+        "uncheckable": 25,
         "tie": 39
       },
       "by_group": {
@@ -18,7 +19,8 @@
         },
         "M2*:tie": {
           "agree": 1729,
-          "time_limited": 29,
+          "time_limited": 4,
+          "uncheckable": 25,
           "tie": 2
         },
         "M1": {
@@ -94,22 +96,36 @@
         ],
         "expected_off_wall_seconds": 942.6507000002183,
         "fresh_both_sides": false
-      }
+      },
+      "unchecked_archived_optima": [
+        "closing/1736",
+        "closing/2591",
+        "closing/2705",
+        "closing/3792",
+        "closing/4140",
+        "closing/5738",
+        "closing/5787",
+        "closing/6876",
+        "closing/7788",
+        "closing/9099"
+      ]
     },
     "network": {
       "objects": 16,
       "paired_settings": 32,
       "classifications": {
-        "tie": 28,
-        "interval_agreement": 4
+        "agree": 21,
+        "interval_agreement": 4,
+        "tie": 7
       },
       "by_group": {
         "0.001": {
-          "tie": 12,
+          "agree": 12,
           "interval_agreement": 4
         },
         "1e-06": {
-          "tie": 16
+          "tie": 7,
+          "agree": 9
         }
       },
       "reference_checks": 0,
@@ -131,7 +147,7 @@
       "classifications": {
         "tie": 13,
         "agree": 4,
-        "false_optimum_off": 2,
+        "interval_agreement": 2,
         "bound_contradiction": 1,
         "time_limited": 2
       },
@@ -141,7 +157,7 @@
           "agree": 3
         },
         "C2": {
-          "false_optimum_off": 2,
+          "interval_agreement": 2,
           "agree": 1,
           "tie": 1,
           "bound_contradiction": 1
@@ -276,18 +292,17 @@
       "on": {
         "point": 1.7581503022405354,
         "interval": [
-          1.7581503022406464,
+          1.7581503022405354,
           1.7581503022405354
         ]
       },
       "off": {
         "point": 1.7581503022408906,
         "interval": [
-          1.758150302240935,
+          1.7581503022408906,
           1.7581503022408906
         ]
       },
-      "overlap": false,
       "delta": 3.552713678800501e-13
     },
     {
@@ -297,18 +312,17 @@
       "on": {
         "point": 864.1841739590309,
         "interval": [
-          864.1841739590673,
-          864.1841739590163
+          864.1841739590309,
+          864.1841739590309
         ]
       },
       "off": {
         "point": 864.1841739590309,
         "interval": [
-          864.1841739590673,
-          864.1841739590163
+          864.1841739590309,
+          864.1841739590309
         ]
       },
-      "overlap": false,
       "delta": 0.0
     },
     {
@@ -318,18 +332,17 @@
       "on": {
         "point": 12.381550681792053,
         "interval": [
-          12.38155068179212,
+          12.381550681792053,
           12.381550681792053
         ]
       },
       "off": {
         "point": 12.381550681792053,
         "interval": [
-          12.38155068179212,
+          12.381550681792053,
           12.381550681792053
         ]
       },
-      "overlap": false,
       "delta": 0.0
     },
     {
@@ -350,7 +363,6 @@
           13.122871634132526
         ]
       },
-      "overlap": true,
       "delta": 0.0
     },
     {
@@ -371,7 +383,6 @@
           3.4924596548080444e-10
         ]
       },
-      "overlap": true,
       "delta": -5.820766091346741e-11
     }
   ],
@@ -395,33 +406,15 @@
       53299.51578023184
     ],
     "off": [
-      53192.5220251373,
+      null,
       53646.71191700262
+    ],
+    "contains_contradictory_bound": true,
+    "off_contradictory_bound_ids": [
+      "fixed/other designs/border_congestion"
     ]
   },
   "findings": [
-    {
-      "id": "fixed/other designs/normal",
-      "layer": "F1",
-      "category": "false_optimum_off",
-      "gap": null,
-      "objectives": [
-        52380.798620418405,
-        52432.113651379004
-      ],
-      "direct": null
-    },
-    {
-      "id": "fixed/other designs/demand_surge",
-      "layer": "F1",
-      "category": "false_optimum_off",
-      "gap": null,
-      "objectives": [
-        52380.798623652394,
-        52406.094765675225
-      ],
-      "direct": null
-    },
     {
       "id": "fixed/other designs/border_congestion",
       "layer": "F1",

@@ -1,0 +1,1334 @@
+{
+  "records_sha256": "b5595baedc0f381f56bf0145b44b5fb613b217b15102e521224b1b12ac3ae0d7",
+  "plan_tolerance": 1e-06,
+  "pairs": [
+    {
+      "id": "asml/impact/normal",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.0658141036401503e-14,
+        "act": 0.0,
+        "air_res": 2.842170943040401e-14,
+        "air_spot": 0.0,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.0658141036401503e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 2.842170943040401e-14,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 55253.32568202784,
+        "action": "8469c7b1d4105b96e9a4690c78df6dc989a76bd6c68e7f50bac0be818e1c580c",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.8279999999977008
+          }
+        ]
+      },
+      "off": {
+        "objective": 55253.32568202784,
+        "action": "66e380b4798066f51f0713174bfeca9087dde347436e41c4cee3a852b6a0f401",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.5159999999996217
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/impact/red_sea",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.0658141036401503e-14,
+        "act": 0.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 4.263256414560601e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.0658141036401503e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 4.263256414560601e-14,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 62094.544204723745,
+        "action": "387bcd4d5a8430b245fe6708a6bc208c102afebd62bed2809bd450ca648051c1",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.2969999999986612
+          }
+        ]
+      },
+      "off": {
+        "objective": 62094.544204723745,
+        "action": "267282baa5f1d60d0a29c6e0ae1783005b944327d1a08961a87ccf7364d55420",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.09299999999711872
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/frontier/base",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 6.750155989720952e-14,
+        "act": 0.0,
+        "air_res": 5.684341886080801e-13,
+        "air_spot": 6.927791673660977e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 2.842170943040401e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 5.684341886080801e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 55253.32568202784,
+        "action": "02afa6ad1527b9a6a78cafdc5c49ff842b40621aacd512bc62e8585efdf61661",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.5
+          }
+        ]
+      },
+      "off": {
+        "objective": 55253.32568202784,
+        "action": "b2dcec6ff7f0a040e162e6f1645c8bcdfde76ea2243687d562257dabb600060e",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.2969999999986612
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/frontier/75",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 9.71445146547012e-14,
+        "act": 0.0,
+        "air_res": 7.958078640513122e-13,
+        "air_spot": 8.526512829121202e-14,
+        "order": 0.0,
+        "reserve": 2.842170943040401e-14,
+        "inv": 7.105427357601002e-15,
+        "back": 0.0
+      },
+      "max_abs_diff": 7.958078640513122e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 56224.762194504554,
+        "action": "fb7906e6276c96a5fb2e23bb0b04af6407d8674339f96c4f554e353f60382e7c",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 1.4059999999990396
+          },
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.06299999999828287
+          }
+        ]
+      },
+      "off": {
+        "objective": 56224.762194504554,
+        "action": "81eca590a48a6b562c87a7796a8c6cee49346a732a674f5c0062345c805aa537",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.5630000000019209
+          },
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.030999999999039574
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/RP",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 4.440892098500626e-14,
+        "act": 0.0,
+        "air_res": 2.2737367544323206e-13,
+        "air_spot": 2.5579538487363607e-13,
+        "order": 0.0,
+        "reserve": 1.1368683772161603e-13,
+        "inv": 2.842170943040401e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 2.5579538487363607e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 57153.55839698483,
+        "action": "dd86da96ced6351a34427a633d0adfb1386739375e4c1ddc5b0956e7647769e1",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 1.3590000000003783
+          }
+        ]
+      },
+      "off": {
+        "objective": 57153.55839698483,
+        "action": "524baf0639d5c40b6fb6c466b4c6d80c24455346e9941982988f8a64820d5f2f",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 1.3440000000009604
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/WS/normal",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.0658141036401503e-14,
+        "act": 0.0,
+        "air_res": 2.842170943040401e-14,
+        "air_spot": 0.0,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.0658141036401503e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 2.842170943040401e-14,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 55253.32568202784,
+        "action": "8469c7b1d4105b96e9a4690c78df6dc989a76bd6c68e7f50bac0be818e1c580c",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.6880000000019209
+          }
+        ]
+      },
+      "off": {
+        "objective": 55253.32568202784,
+        "action": "66e380b4798066f51f0713174bfeca9087dde347436e41c4cee3a852b6a0f401",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.4850000000005821
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/WS/red_sea",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.0658141036401503e-14,
+        "act": 0.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 4.263256414560601e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.0658141036401503e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 4.263256414560601e-14,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 62094.544204723745,
+        "action": "387bcd4d5a8430b245fe6708a6bc208c102afebd62bed2809bd450ca648051c1",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.2809999999990396
+          }
+        ]
+      },
+      "off": {
+        "objective": 62094.544204723745,
+        "action": "267282baa5f1d60d0a29c6e0ae1783005b944327d1a08961a87ccf7364d55420",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.07800000000133878
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/WS/air_crunch",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.2434497875801753e-14,
+        "act": 0.0,
+        "air_res": 1.1368683772161603e-13,
+        "air_spot": 1.4210854715202004e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 8.137926823308233e-15,
+        "back": 0.0
+      },
+      "max_abs_diff": 1.1368683772161603e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 55253.32568202784,
+        "action": "823383e4de9fa46e19c3a2731e707125661e6138152aa32f7842554f0d0397c0",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.375
+          }
+        ]
+      },
+      "off": {
+        "objective": 55253.32568202784,
+        "action": "26c2e4fe254d59a74aecf4778e35bd3c6db0f68aed637642c129f87bbcdd5de1",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.3120000000017171
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/EEV",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 9.013073843795251,
+        "act": 0.0,
+        "air_res": 1.5799999999999983,
+        "air_spot": 1.5799999999999983,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 9.013073843795247,
+        "back": 0.0
+      },
+      "max_abs_diff": 9.013073843795251,
+      "objective_off_minus_on": 26.757775995974953,
+      "on": {
+        "objective": 58017.74257094387,
+        "action": "5303cbbad5400f76fca7c8860fbcd8c5a42a26a01fb08878ff48580182a6b6b6",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 5.5
+          }
+        ]
+      },
+      "off": {
+        "objective": 58044.50034693984,
+        "action": "216c63d113136983cccc5adb2534f2d51dbfacce57a9e15d27e922fc34b20b4f",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.3600000000005821
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/impact/normal",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 1.0658141036401503e-14,
+        "act": 0.0,
+        "air_res": 2.842170943040401e-14,
+        "air_spot": 0.0,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.0658141036401503e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 2.842170943040401e-14,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 55253.32568202784,
+        "action": "8469c7b1d4105b96e9a4690c78df6dc989a76bd6c68e7f50bac0be818e1c580c",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 3.1559999999990396
+          }
+        ]
+      },
+      "off": {
+        "objective": 55253.32568202784,
+        "action": "66e380b4798066f51f0713174bfeca9087dde347436e41c4cee3a852b6a0f401",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.625
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/impact/red_sea",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 1.0658141036401503e-14,
+        "act": 0.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 4.263256414560601e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.0658141036401503e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 4.263256414560601e-14,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 62094.544204723745,
+        "action": "387bcd4d5a8430b245fe6708a6bc208c102afebd62bed2809bd450ca648051c1",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 1.25
+          }
+        ]
+      },
+      "off": {
+        "objective": 62094.544204723745,
+        "action": "267282baa5f1d60d0a29c6e0ae1783005b944327d1a08961a87ccf7364d55420",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.125
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/frontier/base",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 6.750155989720952e-14,
+        "act": 0.0,
+        "air_res": 5.684341886080801e-13,
+        "air_spot": 6.927791673660977e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 2.842170943040401e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 5.684341886080801e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 55253.32568202784,
+        "action": "02afa6ad1527b9a6a78cafdc5c49ff842b40621aacd512bc62e8585efdf61661",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 1.1559999999990396
+          }
+        ]
+      },
+      "off": {
+        "objective": 55253.32568202784,
+        "action": "b2dcec6ff7f0a040e162e6f1645c8bcdfde76ea2243687d562257dabb600060e",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.5159999999996217
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/frontier/75",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 0.5332278471842163,
+        "act": 0.0,
+        "air_res": 4.3138132837219985,
+        "air_spot": 2.653877118063974e-12,
+        "order": 0.0,
+        "reserve": 2.5863755581667647e-12,
+        "inv": 4.0678571622265736e-13,
+        "back": 0.0
+      },
+      "max_abs_diff": 4.3138132837219985,
+      "objective_off_minus_on": 1.8917489796876907e-10,
+      "on": {
+        "objective": 56224.762194504365,
+        "action": "e3f0c2ab43ef63ae326795b317865c7beb7f368dd06dc0da2e649e80d3c62b63",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 6.375
+          },
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.014999999999417923
+          }
+        ]
+      },
+      "off": {
+        "objective": 56224.762194504554,
+        "action": "81eca590a48a6b562c87a7796a8c6cee49346a732a674f5c0062345c805aa537",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.9690000000009604
+          },
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.01599999999962165
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/RP",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 4.440892098500626e-14,
+        "act": 0.0,
+        "air_res": 2.2737367544323206e-13,
+        "air_spot": 2.5579538487363607e-13,
+        "order": 0.0,
+        "reserve": 1.1368683772161603e-13,
+        "inv": 2.842170943040401e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 2.5579538487363607e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 57153.55839698483,
+        "action": "dd86da96ced6351a34427a633d0adfb1386739375e4c1ddc5b0956e7647769e1",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 2.3280000000013388
+          }
+        ]
+      },
+      "off": {
+        "objective": 57153.55839698483,
+        "action": "524baf0639d5c40b6fb6c466b4c6d80c24455346e9941982988f8a64820d5f2f",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/WS/normal",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 1.0658141036401503e-14,
+        "act": 0.0,
+        "air_res": 2.842170943040401e-14,
+        "air_spot": 0.0,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.0658141036401503e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 2.842170943040401e-14,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 55253.32568202784,
+        "action": "8469c7b1d4105b96e9a4690c78df6dc989a76bd6c68e7f50bac0be818e1c580c",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 3.110000000000582
+          }
+        ]
+      },
+      "off": {
+        "objective": 55253.32568202784,
+        "action": "66e380b4798066f51f0713174bfeca9087dde347436e41c4cee3a852b6a0f401",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.5780000000013388
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/WS/red_sea",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 1.0658141036401503e-14,
+        "act": 0.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 4.263256414560601e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.0658141036401503e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 4.263256414560601e-14,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 62094.544204723745,
+        "action": "387bcd4d5a8430b245fe6708a6bc208c102afebd62bed2809bd450ca648051c1",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 1.125
+          }
+        ]
+      },
+      "off": {
+        "objective": 62094.544204723745,
+        "action": "267282baa5f1d60d0a29c6e0ae1783005b944327d1a08961a87ccf7364d55420",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.07800000000133878
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/WS/air_crunch",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 1.2434497875801753e-14,
+        "act": 0.0,
+        "air_res": 1.1368683772161603e-13,
+        "air_spot": 1.4210854715202004e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 8.137926823308233e-15,
+        "back": 0.0
+      },
+      "max_abs_diff": 1.1368683772161603e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 55253.32568202784,
+        "action": "823383e4de9fa46e19c3a2731e707125661e6138152aa32f7842554f0d0397c0",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 1.0309999999990396
+          }
+        ]
+      },
+      "off": {
+        "objective": 55253.32568202784,
+        "action": "26c2e4fe254d59a74aecf4778e35bd3c6db0f68aed637642c129f87bbcdd5de1",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.3899999999994179
+          }
+        ]
+      }
+    },
+    {
+      "id": "asml/EEV",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 9.947598300641403e-14,
+        "act": 0.0,
+        "air_res": 8.526512829121202e-13,
+        "air_spot": 1.1368683772161603e-13,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.4210854715202004e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 8.526512829121202e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 58017.74257094386,
+        "action": "87920c65ac693f1b45eb25a147f397763e7cc00740e7751e003c456057ed8dff",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 9.43699999999808
+          }
+        ]
+      },
+      "off": {
+        "objective": 58017.74257094386,
+        "action": "fd713ec1775e0909b10be374cdce46ad5b07210a3f47a53f9e2dc78b15498514",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.4059999999990396
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/frontier/base",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.4210854715202004e-13,
+        "act": 0.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 2.2737367544323206e-13,
+        "order": 0.0,
+        "reserve": 1.4210854715202004e-14,
+        "inv": 1.3855583347321954e-13,
+        "back": 0.0
+      },
+      "max_abs_diff": 2.2737367544323206e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 464433.09696647513,
+        "action": "cf63560ad50929e45db2c195225c876a5cb347776b92b5044b641384daee872f",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.0779999999977008
+          }
+        ]
+      },
+      "off": {
+        "objective": 464433.09696647513,
+        "action": "42eb512240a2a8e595ccd2fe556663eef0162e591cc11175db5f92cf0eff6ea3",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.0470000000022992
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/frontier/75",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.8829382497642655e-13,
+        "act": 0.0,
+        "air_res": 1.7763568394002505e-14,
+        "air_spot": 5.258016244624741e-13,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 0.0,
+        "back": 0.0
+      },
+      "max_abs_diff": 5.258016244624741e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 525380.0561078116,
+        "action": "8cb1d3cd59a561cc1261ed043a32b9206f681bf4aa37c39b11d9f9e86774619c",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.062000000001717126
+          },
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.01599999999962165
+          }
+        ]
+      },
+      "off": {
+        "objective": 525380.0561078116,
+        "action": "e757e5c217189b0bd36d326b7a74f579a1f4f6c78f474e4c58c4d4fd680d6ef5",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.07800000000133878
+          },
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.030999999999039574
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/RP",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 22.879035274959833,
+        "act": 1.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 36.37766608718613,
+        "order": 0.0,
+        "reserve": 1.4210854715202004e-14,
+        "inv": 22.879035274959833,
+        "back": 0.0
+      },
+      "max_abs_diff": 36.37766608718613,
+      "objective_off_minus_on": 170.45485825947253,
+      "on": {
+        "objective": 466996.198206848,
+        "action": "04446bb22a0f8ca86c53080faff74306dbfa49601b8531f911a4129baf746f8f",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.18700000000171713
+          }
+        ]
+      },
+      "off": {
+        "objective": 467166.6530651075,
+        "action": "27cd200e4a1af22dc44786ef353f99e9b4545dbf2bda5d576d10d556061ec55b",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.09400000000096043
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/WS/normal",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.2789769243681803e-13,
+        "act": 0.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 1.9895196601282805e-13,
+        "order": 0.0,
+        "reserve": 1.4210854715202004e-14,
+        "inv": 1.3100631690576847e-13,
+        "back": 0.0
+      },
+      "max_abs_diff": 1.9895196601282805e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 464433.0969664751,
+        "action": "e1cc10a625a77fe31a7a01a81c8a7b74d82937e4002faade6649a3f66d0e9214",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.0790000000015425
+          }
+        ]
+      },
+      "off": {
+        "objective": 464433.0969664751,
+        "action": "c1ecca4f5eef4b248fc8539a553911b6b41715735d55b94516cae23b5cd4e8a7",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.06300000000192085
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/WS/typhoon",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 41.0,
+        "act": 1.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 4.460000000000264,
+        "order": 0.0,
+        "reserve": 1.4210854715202004e-14,
+        "inv": 2.805031446541023,
+        "back": 0.0
+      },
+      "max_abs_diff": 41.0,
+      "objective_off_minus_on": 219.76947484264383,
+      "on": {
+        "objective": 474532.30577292317,
+        "action": "001efad7d6719db36a05ae213effa7a4fcfbf456f55d38c08fca3e477f4064de",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.14099999999962165
+          }
+        ]
+      },
+      "off": {
+        "objective": 474752.0752477658,
+        "action": "c4019cba2cfee4a6a2ccc1341e5163aeb713b76edf9ae5aeb1f0c6ac731d3290",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.0470000000022992
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/WS/border_congestion",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 1.2789769243681803e-13,
+        "act": 0.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 1.9895196601282805e-13,
+        "order": 0.0,
+        "reserve": 1.4210854715202004e-14,
+        "inv": 1.3100631690576847e-13,
+        "back": 0.0
+      },
+      "max_abs_diff": 1.9895196601282805e-13,
+      "objective_off_minus_on": -5.820766091346741e-11,
+      "on": {
+        "objective": 467726.06271647505,
+        "action": "f07da37538ce389a46b8debd5e6d63cf6ca1f7485cedad3887ae166a90cd0fb4",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.0779999999977008
+          }
+        ]
+      },
+      "off": {
+        "objective": 467726.062716475,
+        "action": "50f9f5fd59ca525c3dd13978f611b1daaaca0a67bbfdf5c35038b89522907dea",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.046999999998661224
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/EEV",
+      "gap": 0.001,
+      "component_max_abs_diff": {
+        "ship": 22.879035274959847,
+        "act": 1.0,
+        "air_res": 0.0,
+        "air_spot": 36.377666087186185,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 22.879035274959847,
+        "back": 0.0
+      },
+      "max_abs_diff": 36.377666087186185,
+      "objective_off_minus_on": 170.45485825947253,
+      "on": {
+        "objective": 466996.1982068482,
+        "action": "feff9ec15326c3ae6caadc7de0a883ff77860a8d0bb65956d1756afb53a106d2",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.21799999999711872
+          }
+        ]
+      },
+      "off": {
+        "objective": 467166.65306510765,
+        "action": "1a8d376717de67c425fe92c9944bfb42ddaec585b7398560d7dfae6cca52f7cf",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.11000000000058208
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/frontier/base",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 1.4210854715202004e-13,
+        "act": 0.0,
+        "air_res": 1.4210854715202004e-14,
+        "air_spot": 2.2737367544323206e-13,
+        "order": 0.0,
+        "reserve": 1.4210854715202004e-14,
+        "inv": 1.3855583347321954e-13,
+        "back": 0.0
+      },
+      "max_abs_diff": 2.2737367544323206e-13,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 464433.09696647513,
+        "action": "cf63560ad50929e45db2c195225c876a5cb347776b92b5044b641384daee872f",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.23399999999674037
+          }
+        ]
+      },
+      "off": {
+        "objective": 464433.09696647513,
+        "action": "42eb512240a2a8e595ccd2fe556663eef0162e591cc11175db5f92cf0eff6ea3",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.06299999999828287
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/frontier/75",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 62.0,
+        "act": 0.0,
+        "air_res": 1.7763568394002505e-14,
+        "air_spot": 43.362656799827064,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 2.1316282072803006e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 62.0,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 525380.0561078116,
+        "action": "030aaa546aafaa7cc187a10dda0a8f6b6ed4adb4ad7255caa6c472a539f8ae6d",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.48400000000037835
+          },
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.01599999999962165
+          }
+        ]
+      },
+      "off": {
+        "objective": 525380.0561078116,
+        "action": "e757e5c217189b0bd36d326b7a74f579a1f4f6c78f474e4c58c4d4fd680d6ef5",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.23399999999674037
+          },
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.01600000000325963
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/RP",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 62.0,
+        "act": 0.0,
+        "air_res": 2.842170943040401e-14,
+        "air_spot": 5.684341886080802e-14,
+        "order": 0.0,
+        "reserve": 1.4210854715202004e-14,
+        "inv": 5.684341886080802e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 62.0,
+      "objective_off_minus_on": 5.820766091346741e-11,
+      "on": {
+        "objective": 466946.88359026465,
+        "action": "de23841254c0f6ec2aa11e1a30d7298bf10f0d3b0d1e6f33620cebf6d2f64407",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 1.2970000000022992
+          }
+        ]
+      },
+      "off": {
+        "objective": 466946.8835902647,
+        "action": "8262e03881153eb44e39c9d3c4c05889caffa8cef8f726da76b01b543b0ec30c",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.20300000000133878
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/WS/normal",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 62.0,
+        "act": 0.0,
+        "air_res": 1.1368683772161603e-13,
+        "air_spot": 2.5579538487363607e-13,
+        "order": 0.0,
+        "reserve": 1.1368683772161603e-13,
+        "inv": 1.6342482922482304e-13,
+        "back": 0.0
+      },
+      "max_abs_diff": 62.0,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 464433.0969664751,
+        "action": "4390a8bd37f9289e7a3d2e60f6ce9ecdae4b0ba4d18d60a845c8e2432116ef7d",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.28100000000267755
+          }
+        ]
+      },
+      "off": {
+        "objective": 464433.0969664751,
+        "action": "c1ecca4f5eef4b248fc8539a553911b6b41715735d55b94516cae23b5cd4e8a7",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.06299999999828287
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/WS/typhoon",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 62.0,
+        "act": 0.0,
+        "air_res": 2.4868995751603507e-14,
+        "air_spot": 2.842170943040401e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 1.7763568394002505e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 62.0,
+      "objective_off_minus_on": -5.820766091346741e-11,
+      "on": {
+        "objective": 474532.30577292317,
+        "action": "001efad7d6719db36a05ae213effa7a4fcfbf456f55d38c08fca3e477f4064de",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.46899999999732245
+          }
+        ]
+      },
+      "off": {
+        "objective": 474532.3057729231,
+        "action": "b82efc9beb2053f665fabfcb69f0c70bc831036c1146dad894dd9bb37c04eb45",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.10899999999674037
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/WS/border_congestion",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 62.0,
+        "act": 0.0,
+        "air_res": 1.1368683772161603e-13,
+        "air_spot": 2.5579538487363607e-13,
+        "order": 0.0,
+        "reserve": 1.1368683772161603e-13,
+        "inv": 1.6342482922482304e-13,
+        "back": 0.0
+      },
+      "max_abs_diff": 62.0,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 467726.062716475,
+        "action": "b2e4af9d7754db6d68a35f5356cff0a7d4f69c2e7c69b44cc82aa8352e663415",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.5149999999994179
+          }
+        ]
+      },
+      "off": {
+        "objective": 467726.062716475,
+        "action": "50f9f5fd59ca525c3dd13978f611b1daaaca0a67bbfdf5c35038b89522907dea",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.07800000000133878
+          }
+        ]
+      }
+    },
+    {
+      "id": "marvell/EEV",
+      "gap": 1e-06,
+      "component_max_abs_diff": {
+        "ship": 45.0,
+        "act": 0.0,
+        "air_res": 9.947598300641403e-14,
+        "air_spot": 5.684341886080802e-14,
+        "order": 0.0,
+        "reserve": 0.0,
+        "inv": 3.552713678800501e-14,
+        "back": 0.0
+      },
+      "max_abs_diff": 45.0,
+      "objective_off_minus_on": 0.0,
+      "on": {
+        "objective": 466946.8835902648,
+        "action": "6f09c43e04b35d12e709b9a2ef43fc5c1dbcb388c0ba9ed1002d7dbe5cdcbd57",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "choose",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.31300000000192085
+          }
+        ]
+      },
+      "off": {
+        "objective": 466946.8835902648,
+        "action": "39e4bca5931518a90564a21758315a1fb9472aa592e91edf807caf3eccbc1351",
+        "calls": [
+          {
+            "pid": 24176,
+            "presolve": "off",
+            "status": "HighsModelStatus.kOptimal",
+            "seconds": 0.15700000000288128
+          }
+        ]
+      }
+    }
+  ]
+}
