@@ -37,6 +37,7 @@ This document provides Chinese first and English second.
 - 冻结协议：[同求解预算](query_budget_protocol.md)（仅中文）、[查询策略 BC](query_policy_protocol.md)（仅中文）、[查询策略 PPO](query_ppo_protocol.md)、[多种子与冻结评测](query_study_protocol.md)、[动作掩码与势函数](query_components_protocol.md)、[滚动库存](rolling_inventory_protocol.md)、[滚动敏感性](rolling_sensitivity_protocol.md)、[预测与滚动决策](rolling_forecast_protocol.md)、[需求分布](rolling_distribution_protocol.md)、[有限情景追索](rolling_recourse_protocol.md)。
 - 需求情景树的事前协议（先于运行提交，保持原文）：[开发协议 v1](rolling_tree_protocol.md)、[v2](rolling_tree_protocol_v2.md)、[首期稳定性](rolling_tree_stability_protocol.md)、[实质性与三树选择](rolling_tree_consensus_protocol.md)及其[时间预算修订](rolling_tree_consensus_protocol_amendment.md)、[闭环配对检验](rolling_tree_closing_protocol.md)及其[时间预算修订](rolling_tree_closing_protocol_amendment.md)。
 - 决策图问答的事前协议（先于运行提交，保持原文）：[数据集](decision_graph_qa_protocol.md)及其[修订](decision_graph_qa_protocol_amendment.md)、[离线评测](decision_graph_qa_eval_protocol.md)、[真实模型评测 v1（已停用）](decision_graph_qa_llm_protocol.md)、[v2](decision_graph_qa_llm_protocol_v2.md)。
+- [决策图问答 v3 发运信息消融试点协议](decision_graph_qa_llm_protocol_v3.md)规定了在途、预测和分 SKU 额度三种干预及其配对比较。
 
 ### 数据
 
@@ -101,6 +102,7 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 - Frozen protocols: [equal solver budget](query_budget_protocol.md) (Chinese only), [query-policy BC](query_policy_protocol.md) (Chinese only), [query-policy PPO](query_ppo_protocol.md), [multi-seed and frozen evaluation](query_study_protocol.md), [masks and potentials](query_components_protocol.md), [rolling inventory](rolling_inventory_protocol.md), [rolling sensitivity](rolling_sensitivity_protocol.md), [forecasts](rolling_forecast_protocol.md), [demand distributions](rolling_distribution_protocol.md), [finite-support recourse](rolling_recourse_protocol.md).
 - Scenario-tree protocols (committed before each run and kept unchanged): [development protocol v1](rolling_tree_protocol.md), [v2](rolling_tree_protocol_v2.md), [first-action stability](rolling_tree_stability_protocol.md), [materiality and three-tree selection](rolling_tree_consensus_protocol.md) with its [time budget amendment](rolling_tree_consensus_protocol_amendment.md), [paired closed-loop test](rolling_tree_closing_protocol.md) with its [time budget amendment](rolling_tree_closing_protocol_amendment.md).
 - Decision graph QA protocols (committed before each run and kept unchanged): [dataset](decision_graph_qa_protocol.md) with its [amendment](decision_graph_qa_protocol_amendment.md), [offline evaluation](decision_graph_qa_eval_protocol.md), [model evaluation v1 (withdrawn)](decision_graph_qa_llm_protocol.md), [v2](decision_graph_qa_llm_protocol_v2.md).
+- The [v3 dispatch information ablation pilot protocol](decision_graph_qa_llm_protocol_v3.md) specifies the pipeline, forecast and per-SKU allocation interventions and their paired comparisons.
 
 ### Data
 
