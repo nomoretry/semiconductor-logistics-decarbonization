@@ -1,0 +1,82 @@
+{
+  "gate": "A8",
+  "accepted": true,
+  "baseline": "03ae5033d46c6bd4b0081e673fae48c59efd138c",
+  "config_sha256": "208dbf339ad818a1109cac7919d089eb9b41e9807a7de0678874da1f5b9b3204",
+  "pilot_request_hashes_reproduced": 96,
+  "pilot_graphs_in_same_order": 32,
+  "loopback_and_scope_tests": [
+    "test_decision_graph_qa_llm_v3.FrozenPilotTests.test_registered_tasks_on_loopback",
+    "test_decision_graph_qa_llm_v3.FrozenPilotTests.test_request_hashes_scope_and_order",
+    "test_decision_graph_qa_llm_v3.InformationRemovalTests.test_enumerated_sku_combinations_contain_the_reference",
+    "test_decision_graph_qa_llm_v3.InformationRemovalTests.test_only_registered_lines_change_and_allocation_is_read_from_text",
+    "test_decision_graph_qa_llm_v3.InformationRemovalTests.test_phase_and_result_isolation_before_reading_any_prompts",
+    "test_decision_graph_qa_llm_v3.InformationRemovalTests.test_reader_import_boundary"
+  ],
+  "test_suites": {
+    "baseline_full": 637,
+    "frozen_full": 643,
+    "identical_failure_records": [
+      "ERROR: test_api_error_stops_without_false_zero_accuracy (test_notice_facts.FactsTests.test_api_error_stops_without_false_zero_accuracy)",
+      "ERROR: test_edited_response_rejected_even_if_chain_rebuilt (test_notice_facts.FactsTests.test_edited_response_rejected_even_if_chain_rebuilt)",
+      "ERROR: test_mock_completion_and_paired_scoring (test_notice_facts.FactsTests.test_mock_completion_and_paired_scoring)",
+      "ERROR: test_static_input_and_anchor_truncation_rejected (test_notice_facts.FactsTests.test_static_input_and_anchor_truncation_rejected)",
+      "ERROR: test_transport_exception_does_not_expose_message (test_notice_facts.FactsTests.test_transport_exception_does_not_expose_message)",
+      "ERROR: test_unknown_outcome_reservation_is_not_retried (test_notice_facts.FactsTests.test_unknown_outcome_reservation_is_not_retried)",
+      "ERROR: test_wrong_model_and_missing_usage_are_explicit (test_notice_facts.FactsTests.test_wrong_model_and_missing_usage_are_explicit)",
+      "ERROR: test_symlink_artifact_is_rejected_even_when_its_bytes_match (test_notice_offline_verifier.OfflineVerifierTests.test_symlink_artifact_is_rejected_even_when_its_bytes_match)",
+      "ERROR: test_valid_moved_bundle_replays_without_writing (test_notice_offline_verifier.OfflineVerifierTests.test_valid_moved_bundle_replays_without_writing)",
+      "FAIL: test_coherent_predictions_metrics_summary_and_manifest_still_fail_rule_replay (test_notice_offline_verifier.OfflineVerifierTests.test_coherent_predictions_metrics_summary_and_manifest_still_fail_rule_replay)",
+      "FAIL: test_duplicate_case_repeat_is_rejected_even_with_updated_hash (test_notice_offline_verifier.OfflineVerifierTests.test_duplicate_case_repeat_is_rejected_even_with_updated_hash)",
+      "FAIL: test_metric_and_manifest_replacement_is_detected_by_recomputation (test_notice_offline_verifier.OfflineVerifierTests.test_metric_and_manifest_replacement_is_detected_by_recomputation)",
+      "FAIL: test_summary_effect_and_family_interval_recomputed (test_notice_offline_verifier.OfflineVerifierTests.test_summary_effect_and_family_interval_recomputed) (field='schedule_effect_match_rate')",
+      "FAIL: test_summary_effect_and_family_interval_recomputed (test_notice_offline_verifier.OfflineVerifierTests.test_summary_effect_and_family_interval_recomputed) (field='template_grouped')",
+      "FAIL: test_summary_effect_and_family_interval_recomputed (test_notice_offline_verifier.OfflineVerifierTests.test_summary_effect_and_family_interval_recomputed) (field='by_category')",
+      "FAIL: test_undeclared_repeat_and_missing_case_are_rejected (test_notice_offline_verifier.OfflineVerifierTests.test_undeclared_repeat_and_missing_case_are_rejected)",
+      "FAIL: test_unmanifested_artifact_and_false_llm_execution_claim_fail (test_notice_offline_verifier.OfflineVerifierTests.test_unmanifested_artifact_and_false_llm_execution_claim_fail)"
+    ],
+    "decision_graph_before_enable": 78,
+    "decision_graph_after_enable": 78
+  },
+  "strict_mypy_modules": 6,
+  "ruff": {
+    "rule": "Zero diagnostics in Makefile LINT_PATHS and added modules/tests. No additional diagnostics in edited existing files compared with 03ae503.",
+    "required_paths_diagnostics": [],
+    "existing_files": {
+      "decision_graph_qa/llm_eval.py": {
+        "baseline": [],
+        "current": []
+      },
+      "decision_graph_qa/llm/data.py": {
+        "source": "return datetime.now(timezone.utc).isoformat()",
+        "baseline": {
+          "code": "UP017",
+          "row": 63,
+          "message": "Use `datetime.UTC` alias"
+        },
+        "current": {
+          "code": "UP017",
+          "row": 65,
+          "message": "Use `datetime.UTC` alias"
+        }
+      }
+    }
+  },
+  "v2_replay": {
+    "accepted": true,
+    "graphs": 352,
+    "solves": 0
+  },
+  "v2_independent": {
+    "graphs": 352,
+    "questions": 2464,
+    "violations": 0
+  },
+  "v3_replay": {
+    "accepted": true,
+    "graph_arms": 1056,
+    "graphs": 352,
+    "solves": 0
+  },
+  "live_requests": 0
+}
