@@ -1,4 +1,4 @@
-# 供应链计划副驾驶 PRD / Supply-chain planning copilot PRD
+# 规划流程产品需求文档 / Planning workflow product requirements
 
 本文提供中英文版本，中文在前，英文在后。
 This document is available in Chinese and English; the English version follows the Chinese text.

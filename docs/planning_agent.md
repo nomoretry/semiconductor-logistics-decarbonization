@@ -1,4 +1,4 @@
-# 规划副驾驶 Agent / Planning copilot agent
+# 工具调用规划器 / Tool-calling planner
 
 本文提供中英文版本，中文在前，英文在后。
 This document is available in Chinese and English; the English version follows the Chinese text.

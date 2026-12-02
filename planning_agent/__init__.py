@@ -1,4 +1,4 @@
-"""Supply-chain planning copilot: an LLM tool-calling agent over the network planning engine.
+"""Tool-calling planner over the network planning engine.
 
 Without LLM_API_KEY the deterministic rule agent answers instead, so every
 command runs offline. The tools need the optional ``planning`` extra; the

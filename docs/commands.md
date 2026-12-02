@@ -5,7 +5,7 @@ This document provides Chinese first and English second.
 
 ## 中文
 
-安装方法见 [README](../README.zh-CN.md#快速开始从船公司公告到决策备忘录)。下面的命令都在仓库根目录运行，默认离线，不调用模型 API；会产生费用的调用都需要显式参数。
+安装方法见 [README](../README.zh-CN.md#安装)。下面的命令都在仓库根目录运行，默认离线，不调用模型 API；会产生费用的调用都需要显式参数。
 
 ### 规划引擎与决策流程
 
@@ -100,7 +100,7 @@ semiconductor-logistics api --dataset benchmarks/notices_v1/dataset.json --split
 
 ## English
 
-See the [README](../README.md#quick-start-from-a-carrier-notice-to-a-decision-memo) for installation. Run the commands from the repository root. They work offline and make no model API calls by default; paid calls need explicit options.
+See the [README](../README.md#installation) for installation. Run the commands from the repository root. They work offline and make no model API calls by default; paid calls need explicit options.
 
 ### Planning engine and decision workflow
 

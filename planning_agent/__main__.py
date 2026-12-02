@@ -1,4 +1,4 @@
-"""Command line for the supply-chain planning copilot.
+"""Command line for the tool-calling planner.
 
 python -m planning_agent ask "红海中断对 ASML 备件成本有什么影响？"
 python -m planning_agent chat
@@ -335,7 +335,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             for call in result.tool_calls:
                 print(f"- {call['name']} {json.dumps(call['arguments'], ensure_ascii=False)} ({call['seconds']} s)")
         return 0
-    print(f"规划副驾驶（{kind} agent）。输入问题，空行退出。")
+    label = {"rule": "规则模式", "llm": "模型模式", "graph": "LangGraph 模式"}.get(kind, kind)
+    print(f"规划器（{label}）。输入问题，空行退出。")
     while True:
         try:
             question = input("> ").strip()
