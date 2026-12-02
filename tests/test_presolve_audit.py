@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from presolve_audit import core, evidence, tree
+from presolve_audit import core, evidence, run, tree
 
 PLANNING = all(importlib.util.find_spec(n) for n in ("pulp", "highspy"))
 
@@ -66,6 +66,27 @@ def spawn(fn):
 
 
 class AuditTests(unittest.TestCase):
+    def test_strict_network_pair_write_and_read(self):
+        on = core.side("optimal", 100, 99, "first", 100, kpis={"emissions_t": np.float32(2.5)})
+        off = dict(on, action="second", kpis={"emissions_t": np.float64(2.5)})
+        row = dict(id="marvell/frontier/base", layer="network", gap=0.001, interval=True, on=on, off=off,
+                   archive_checks={"emissions_t": on["kpis"]["emissions_t"] == 2.5}, count=np.int64(2))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(run, "SCRATCH", Path(tmp)):
+            run.emit(row)
+            path = next(Path(tmp).glob("rows-*.jsonl"))
+            stored, = tree.lines(path)
+            self.assertEqual(stored, dict(kind="comparison", **row))
+            self.assertIs(type(stored["archive_checks"]["emissions_t"]), bool)
+            self.assertIs(type(stored["count"]), int)
+            self.assertIs(type(stored["on"]["kpis"]["emissions_t"]), float)
+            self.assertEqual(core.classify(stored), "tie")
+            for value in (np.float32(np.nan), np.float64(np.inf)):
+                with self.assertRaises(ValueError):
+                    run.emit(dict(row, invalid=value))
+            with self.assertRaises(TypeError):
+                run.emit(dict(row, invalid=object()))
+            self.assertEqual(len(list(tree.lines(path))), 1)
+
     def test_scipy_worker(self):
         result, error = spawn(spawn_tree)
         for mode, calls in result.items():

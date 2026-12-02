@@ -11,14 +11,24 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from datetime import datetime
 from pathlib import Path
 
+import numpy as np
+
 from presolve_audit import core, evidence, freight, network, tree
 from presolve_audit.core import LOCAL, OUT, ROOT, SPEC, check, classify, decide, guarded_path, reproduction, sha
 
 SCRATCH = LOCAL / "execution"
 
 
+def native_scalar(value):
+    if isinstance(value, np.generic):
+        native = value.item()
+        if not isinstance(native, np.generic):
+            return native
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def dump(value):
-    return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"), default=native_scalar)
 
 
 def append(path, value):
@@ -206,8 +216,8 @@ def fleets(layer):
 
 
 def write_json(name, data):
-    guarded_path(OUT, name).write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n",
-                                       encoding="utf-8", newline="\n")
+    text = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False, default=native_scalar)
+    guarded_path(OUT, name).write_text(text+"\n", encoding="utf-8", newline="\n")
 
 
 def run(deadline):
