@@ -51,7 +51,9 @@ def trace(call):
     append(SCRATCH / f"calls-{os.getpid()}.jsonl", call)
 
 
-def init():
+def init(scratch):
+    global SCRATCH
+    SCRATCH = scratch
     check(Path.cwd() == ROOT, "worker directory")
     core.TRACE = trace
 
@@ -90,7 +92,8 @@ class LayerStop(Exception):
 
 
 class Ledger:
-    def __init__(self):
+    def __init__(self, scratch=SCRATCH, prefix=""):
+        self.scratch, self.prefix = scratch, prefix
         self.rows = []
         self.offsets = {}
         self.last = time.monotonic()
@@ -99,7 +102,7 @@ class Ledger:
         self.sources = {}
 
     def drain(self):
-        for path in SCRATCH.glob("*.jsonl"):
+        for path in self.scratch.glob("*.jsonl"):
             is_row = path.name.startswith("rows-")
             with path.open("rb") as f:
                 f.seek(self.offsets.get(path, 0))
@@ -109,7 +112,7 @@ class Ledger:
                 continue
             self.offsets[path] = self.offsets.get(path, 0) + end
             name = "records.jsonl" if is_row else "calls.jsonl"
-            with guarded_path(OUT, name).open("ab") as out:
+            with guarded_path(OUT, self.prefix + name).open("ab") as out:
                 out.write(block[:end])
             if is_row:
                 for line in block[:end].splitlines():
@@ -128,7 +131,7 @@ class Layer:
         self.end = self.start + seconds
         self.global_end = global_end
         self.pool = ProcessPoolExecutor(max_workers=4, mp_context=multiprocessing.get_context("spawn"),
-                                        initializer=init)
+                                        initializer=init, initargs=(ledger.scratch,))
 
     def guard(self):
         self.ledger.drain()
@@ -200,10 +203,16 @@ def r1(layer):
 
 
 def networks(layer):
+    from network_planning.data import build_network
+
     names = ("asml", "marvell")
     derived = layer.batch([("network", name, 0.001, {}) for name in names])
     progress("网络规划原 gap 开、关侧完成")
-    layer.batch([("network", name, 0.000001, fix) for name, fix in zip(names, derived, strict=True)])
+    jobs = [("network", name, 0.000001, fix, [case]) for name, fix in zip(names, derived, strict=True)
+            for case in network.objects(name, build_network(name, 12, 16, 7))]
+    # All tight-gap inputs are now frozen, so RP, EEV and the remaining pairs are independent.
+    jobs.sort(key=lambda job: job[-1][0] not in ("RP", "EEV"))
+    layer.batch(jobs)
 
 
 def fleets(layer):
@@ -220,23 +229,37 @@ def write_json(name, data):
     guarded_path(OUT, name).write_text(text+"\n", encoding="utf-8", newline="\n")
 
 
-def run(deadline):
-    check(Path.cwd() == ROOT and not OUT.exists() and not SCRATCH.exists(), "worktree or existing audit evidence")
+def run(deadline, *, after_r1=False):
+    check(Path.cwd() == ROOT, "worktree")
+    layers = [("R1", 10800, 10493, r1), ("network", 1800, 32, networks), ("F1", 9000, 22, fleets)]
+    prefix = "continuation_" if after_r1 else ""
+    scratch = LOCAL / (prefix + "execution")
+    ledger = Ledger(scratch, prefix)
+    execution, spent = {}, 0
+    if after_r1:
+        checkpoint, ledger.rows = evidence.load_checkpoint(OUT)
+        prior = checkpoint["wall_seconds"]
+        spent = prior["R1"] + prior["network"]
+        execution["R1"] = core.read(OUT / "execution.json")["R1"]
+        layers = [("network", 1800-prior["network"], 32, networks), ("F1", 9000, 22, fleets)]
+    else:
+        check(not OUT.exists(), "existing audit evidence")
+    check(not scratch.exists(), "existing execution scratch")
+    outputs = (prefix+"records.jsonl", prefix+"calls.jsonl", prefix+"execution.json", "summary.json", "manifest.json")
+    for name in outputs:
+        check(not guarded_path(OUT, name).exists(), "existing output " + name)
     whole = datetime.fromisoformat(deadline)
     remaining = whole.timestamp() - time.time()
     check(remaining > 0, "total deadline exceeded")
-    global_end = time.monotonic() + min(21600, remaining)
-    OUT.mkdir()
-    SCRATCH.mkdir(parents=True)
+    global_end = time.monotonic() + min(21600-spent, remaining)
+    OUT.mkdir(exist_ok=after_r1)
+    scratch.mkdir(parents=True)
     for name in ("records.jsonl", "calls.jsonl"):
-        guarded_path(OUT, name).touch(exist_ok=False)
-    ledger = Ledger()
-    execution = {}
+        guarded_path(OUT, prefix+name).touch(exist_ok=False)
     keep_awake = ctypes.windll.kernel32.SetThreadExecutionState
     keep_awake(0x80000001)
     try:
-        for name, seconds, scope, fn in (("R1", 10800, 10493, r1), ("network", 1800, 32, networks),
-                                         ("F1", 9000, 22, fleets)):
+        for name, seconds, scope, fn in layers:
             layer = Layer(name, seconds, ledger, global_end)
             reason, interrupted = None, True
             try:
@@ -245,17 +268,24 @@ def run(deadline):
                 interrupted = False
             except LayerStop as exc:
                 reason = str(exc)
+            except Exception as exc:
+                reason = f"{type(exc).__name__}: {exc}"
+                raise
             finally:
                 layer.close(interrupted)
                 rows = [r for r in ledger.rows if r["layer"] == name and r["kind"] == "comparison"]
                 execution[name] = dict(wall_seconds=time.monotonic()-layer.start, planned_settings=scope,
                                        remaining_settings=scope-len(rows), last_completed=rows[-1]["id"] if rows
                                        else None, stop_reason=reason, **ledger.sources.get(name, {}))
-                write_json("execution.json", execution)
+                if after_r1 and name == "network":
+                    execution[name]["prior_wall_seconds"] = prior["network"]
+                    execution[name]["remaining_budget_at_start"] = seconds
+                write_json(prefix+"execution.json", execution)
                 progress(f"{name} 已处理 {len(rows)}/{scope} 项设置，剩余 {scope-len(rows)}，截断原因 {reason}")
         write_json("summary.json", evidence.summarize(ledger.rows, execution))
-        names = ("records.jsonl", "calls.jsonl", "execution.json", "summary.json")
+        names = evidence.bundle_files(after_r1)
         write_json("manifest.json", dict(protocol_sha256=sha(SPEC),
+                                         after_r1=after_r1,
                                          sha256={n: sha(guarded_path(OUT, n)) for n in names}))
     finally:
         keep_awake(0x80000000)
@@ -263,7 +293,7 @@ def run(deadline):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["run", "verify"])
+    parser.add_argument("command", choices=["run", "resume-after-r1", "verify"])
     parser.add_argument("--overall-deadline", help="ISO timestamp, including offset, of the eight-hour deadline")
     args = parser.parse_args()
     if args.command == "verify":
@@ -271,7 +301,7 @@ def main():
     elif not args.overall_deadline:
         parser.error("run requires --overall-deadline")
     else:
-        run(args.overall_deadline)
+        run(args.overall_deadline, after_r1=args.command == "resume-after-r1")
 
 
 if __name__ == "__main__":

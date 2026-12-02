@@ -9,7 +9,7 @@ def objects(name, net):
     return [*cases, "frontier/base", "frontier/75", "RP", *["WS/" + sc.name for sc in net.scenarios()], "EEV"]
 
 
-def run(name, gap, derived, emit):
+def run(name, gap, derived, cases=None, *, emit):
     from network_planning.analysis import plan_row
     from network_planning.data import build_network
     from network_planning.model import solve
@@ -17,7 +17,7 @@ def run(name, gap, derived, emit):
     net = build_network(name, 12, 16, 7)
     saved = read(SOURCE)["networks"][name]
     base = gap == 0.001
-    for case in objects(name, net):
+    for case in objects(name, net) if cases is None else cases:
         result = dict(id=name + "/" + case, layer="network", gap=gap, interval=base)
         opts = dict(mip_gap=gap, time_limit=600 if not base else 60)
         scenarios = [net.scenario("normal", 1.0)]

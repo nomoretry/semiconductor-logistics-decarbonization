@@ -66,6 +66,26 @@ def spawn(fn):
 
 
 class AuditTests(unittest.TestCase):
+    def test_continuation_drain_leaves_checkpoint_intact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out, scratch = Path(tmp) / "audit", Path(tmp) / "scratch"
+            out.mkdir()
+            scratch.mkdir()
+            before = b'{"previous":true}\n'
+            for name in ("records.jsonl", "calls.jsonl", "execution.json"):
+                (out / name).write_bytes(before)
+            row = dict(kind="comparison", layer="network", id="test", incomparable="missing plan")
+            run.append(scratch / "rows-1.jsonl", row)
+            run.append(scratch / "calls-1.jsonl", {"side": "on", "presolve": "choose"})
+            ledger = run.Ledger(scratch, "continuation_")
+            with patch.object(core, "OUT", out), patch.object(run, "OUT", out):
+                ledger.drain()
+                ledger.drain()
+            self.assertEqual(list(tree.lines(out / "continuation_records.jsonl")), [row])
+            self.assertEqual(len(list(tree.lines(out / "continuation_calls.jsonl"))), 1)
+            for name in ("records.jsonl", "calls.jsonl", "execution.json"):
+                self.assertEqual((out / name).read_bytes(), before)
+
     def test_strict_network_pair_write_and_read(self):
         on = core.side("optimal", 100, 99, "first", 100, kpis={"emissions_t": np.float32(2.5)})
         off = dict(on, action="second", kpis={"emissions_t": np.float64(2.5)})
