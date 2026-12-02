@@ -5,7 +5,7 @@ import sys
 import types
 from dataclasses import replace
 
-from presolve_audit.core import ROOT, Capture, check, checked_call, decide, fingerprint, read, side
+from presolve_audit.core import ROOT, Capture, check, checked_call, decide, epsilon, fingerprint, read, side
 
 REVISION = "b2ceb2b"
 SOURCE_HASH = "2e2591ba27086d6b288e14fe677e34812b5131076f82add47de9f6c968906489"
@@ -203,4 +203,14 @@ def yard(rows):
             total += p * obj
             low += p * min(obj, bound)
         summary[mode] = [low, total]
+    sources = []
+    for row in fixed_rows.values():
+        bound = row["off"]["dual_bound"]
+        feasible = row["on"]["replayed_objective"]
+        if feasible is not None and bound > feasible + epsilon("F1", row["on"]["objective"]):
+            sources.append(row["id"])
+    summary["contains_contradictory_bound"] = bool(sources)
+    summary["off_contradictory_bound_ids"] = sorted(sources)
+    if sources:
+        summary["off"][0] = None
     return summary

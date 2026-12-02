@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from presolve_audit import core, evidence, run, tree
+from presolve_audit import core, evidence, freight, network, run, tree
 
 PLANNING = all(importlib.util.find_spec(n) for n in ("pulp", "highspy"))
 
@@ -132,6 +132,50 @@ class AuditTests(unittest.TestCase):
         row.update(on=core.side("optimal", 13, 9, None, 13), off=core.side("optimal", 12, 10, None, 12), interval=True)
         self.assertEqual(core.classify(row), "interval_agreement")
 
+    def test_actual_freight_gap_on_either_side(self):
+        on = core.side("optimal", 100, 99, "a", 100, mip_gap=0.0)
+        off = core.side("optimal", 101, 99, "b", 101, mip_gap=1e-9)
+        row = dict(layer="F1", on=on, off=off)
+        self.assertEqual(core.classify(row), "false_optimum_off")
+        for mode in ("on", "off"):
+            amended = dict(row)
+            amended[mode] = dict(row[mode], mip_gap=1.1e-9)
+            self.assertEqual(core.classify(amended), "interval_agreement")
+            amended["off"] = dict(amended["off"], dual_bound=100.5)
+            self.assertEqual(core.classify(amended), "bound_contradiction")
+
+    def test_limited_without_cross_check(self):
+        empty = core.side("limited", None, None, None, None)
+        optimal = core.side("optimal", 10, 10, [0], 10)
+        for on, off in ((empty, optimal), (optimal, empty), (empty, empty)):
+            self.assertEqual(core.classify(dict(layer="R1", on=on, off=off)), "uncheckable")
+
+    def test_network_sparse_and_dense_plan_differences(self):
+        a = dict(ship={"s": 2}, inv=np.array([[0.0, 0.0]]))
+        b = dict(ship={"t": 3}, inv=np.array([[0.0, 1e-6]]))
+        diffs = network.vector_differences(a, b)
+        self.assertEqual(diffs, dict(ship=3, inv=1e-6))
+        side = core.side("optimal", 10, 10, "a", 10)
+        row = dict(layer="network", on=side, off=dict(side, action="b"), component_max_abs_diff=diffs)
+        self.assertEqual(core.classify(row), "tie")
+        diffs["ship"] = 0
+        self.assertEqual(core.classify(row), "agree")
+
+    def test_archived_yard_lower_bound_and_tight_gap(self):
+        rows = list(tree.lines(core.OUT / "continuation_records.jsonl"))
+        y = freight.yard(rows)
+        self.assertTrue(y["contains_contradictory_bound"])
+        self.assertEqual(y["off_contradictory_bound_ids"], ["fixed/other designs/border_congestion"])
+        self.assertIsNone(y["off"][0])
+        points = network.claims([r for r in rows if r["layer"] == "network"])
+        self.assertEqual(len(points), 10)
+        for claim in points:
+            self.assertEqual("overlap" in claim, claim["gap"] == 0.001)
+            for mode in ("on", "off"):
+                low, high = claim[mode]["interval"]
+                self.assertLessEqual(low, claim[mode]["point"])
+                self.assertLessEqual(claim[mode]["point"], high)
+
     def test_output_scope_and_summary_tampering(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(core, "OUT", Path(tmp) / "audit"):
             out = core.OUT
@@ -142,9 +186,10 @@ class AuditTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 core.guarded_path(out, "../runs.jsonl")
             execution = dict(R1={}, network={}, F1={})
-            rows = []
-            for name in ("records.jsonl", "calls.jsonl"):
-                core.guarded_path(out, name).touch()
+            rows = [r for r in tree.lines(evidence.OUT / "continuation_records.jsonl") if r.get("group") == "C2"]
+            for row in rows:
+                run.append(out / "records.jsonl", row)
+            (out / "calls.jsonl").touch()
             (out / "execution.json").write_text(json.dumps(execution))
             summary = evidence.summarize(rows, execution)
             (out / "summary.json").write_text(json.dumps(summary))
@@ -152,12 +197,15 @@ class AuditTests(unittest.TestCase):
             manifest = dict(protocol_sha256=core.sha(core.SPEC), sha256={k: core.sha(out/k) for k in files})
             (out / "manifest.json").write_text(json.dumps(manifest))
             self.assertEqual(evidence.verify(out), summary)
-            summary["layers"]["R1"]["objects"] = 1
-            (out / "summary.json").write_text(json.dumps(summary))
-            manifest["sha256"]["summary.json"] = core.sha(out / "summary.json")
-            (out / "manifest.json").write_text(json.dumps(manifest))
-            with self.assertRaisesRegex(RuntimeError, "summary replay"):
-                evidence.verify(out)
+            for key, invalid in (("contains_contradictory_bound", False), ("off_contradictory_bound_ids", [])):
+                yard = summary["yard_fixed_interval"]
+                original, yard[key] = yard[key], invalid
+                (out / "summary.json").write_text(json.dumps(summary))
+                manifest["sha256"]["summary.json"] = core.sha(out / "summary.json")
+                (out / "manifest.json").write_text(json.dumps(manifest))
+                with self.assertRaisesRegex(RuntimeError, "summary replay"):
+                    evidence.verify(out)
+                yard[key] = original
 
 
 @unittest.skipUnless(PLANNING, "requires the optional planning extra")

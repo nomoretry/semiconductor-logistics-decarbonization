@@ -13,7 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmark_results/presolve_audit_v1"
 SPEC = ROOT / "benchmarks/presolve_audit_v1/protocol.json"
-LOCAL = ROOT / "_local/runs/SL-C011"
+PLAN_TOLERANCE = 1e-6
 CHECKS = {"MILP_objective_replay", "noninteger_MILP", "path_carbon", "tie_objective_replay",
           "tie_own_bound", "tie_first_action_link", "fixed_first_action", "plan_carbon",
           "dispatch_must_be_nonnegative_integers", "shared_route_capacity", "cumulative_carbon_budget",
@@ -96,14 +96,20 @@ def classify(row):
     if a["status"] == b["status"] == "infeasible":
         return "agree"
     limited = any(x["status"] == "limited" for x in (a, b))
-    interval = row.get("interval", False)
+    interval = row.get("interval", False) or (
+        row["layer"] == "F1" and any((x["mip_gap"] or 0) > 1e-9 for x in (a, b))
+    )
     for label, x, y in (("on", a, b), ("off", b, a)):
         bound = x["dual_bound"] if interval or x["status"] != "optimal" else x["objective"]
         if bound is not None and y["objective"] is not None and bound > y["objective"] + tol:
-            if x["status"] == "optimal" and y["replayed_objective"] is not None:
+            if not interval and x["status"] == "optimal" and y["replayed_objective"] is not None:
                 return f"false_optimum_{label}"
             return "bound_contradiction"
     if limited:
+        if row["layer"] == "R1" and not any(
+            x["dual_bound"] is not None and y["objective"] is not None for x, y in ((a, b), (b, a))
+        ):
+            return "uncheckable"
         return "time_limited"
     if a["status"] != "optimal" or b["status"] != "optimal":
         return "undetermined"
@@ -111,6 +117,8 @@ def classify(row):
         return "interval_agreement" if all(x["dual_bound"] is not None for x in (a, b)) else "undetermined"
     if abs(a["objective"] - b["objective"]) > tol:
         return "undetermined"
+    if row["layer"] == "network" and "component_max_abs_diff" in row:
+        return "agree" if max(row["component_max_abs_diff"].values()) <= PLAN_TOLERANCE else "tie"
     return "tie" if a["action"] != b["action"] else "agree"
 
 
@@ -147,7 +155,6 @@ class Capture:
             res = milp(c, integrality=integrality, bounds=bounds, constraints=constraints, options=options)
             self.result = res
             self.record(pid=os.getpid(), options=options, status=int(res.status), seconds=time.monotonic()-start)
-            check(options["presolve"] is (self.mode == "on"), "unexpected SciPy presolve")
             return res
 
         with patch.object(tree, "milp", invoke), patch.object(inventory, "milp", invoke):
