@@ -3,8 +3,8 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "Semiconductor Logistics Decarbonization"
 abstract: >-
-  Reproducible inventory and transport optimization for semiconductor logistics under transport-capacity,
-  delivery and carbon constraints, with a tool-calling planning agent and auditable evaluations.
+  Optimisation models and reproducible studies of inventory and transport planning for semiconductor
+  logistics under transport-capacity, delivery and carbon constraints.
 authors:
   - alias: nomoretry
 repository-code: "https://github.com/nomoretry/semiconductor-logistics-decarbonization"
@@ -14,5 +14,6 @@ keywords:
   - logistics
   - operations research
   - mixed-integer programming
+  - stochastic programming
+  - rolling horizon
   - carbon constraints
-  - planning agent
