@@ -1,0 +1,437 @@
+{
+  "layers": {
+    "R1": {
+      "objects": 10493,
+      "paired_settings": 10493,
+      "classifications": {
+        "agree": 10419,
+        "time_limited": 35,
+        "tie": 39
+      },
+      "by_group": {
+        "A1 fixed": {
+          "agree": 659
+        },
+        "A1 free": {
+          "agree": 708,
+          "time_limited": 6
+        },
+        "M2*:tie": {
+          "agree": 1729,
+          "time_limited": 29,
+          "tie": 2
+        },
+        "M1": {
+          "agree": 1758,
+          "tie": 2
+        },
+        "M2:own": {
+          "agree": 1757,
+          "tie": 3
+        },
+        "M2*:own": {
+          "agree": 1757,
+          "tie": 3
+        },
+        "B1": {
+          "agree": 1891,
+          "tie": 29
+        },
+        "LB": {
+          "agree": 160
+        }
+      },
+      "reference_checks": 50,
+      "reference_exact": 50,
+      "archive_reproductions": 0,
+      "execution": {
+        "wall_seconds": 2203.9539999999997,
+        "planned_settings": 10493,
+        "remaining_settings": 0,
+        "last_completed": "closing/9120",
+        "stop_reason": null,
+        "pilot_ids": [
+          "closing/1001",
+          "closing/1401",
+          "closing/1597",
+          "closing/1842",
+          "closing/2875",
+          "closing/3262",
+          "closing/3866",
+          "closing/3867",
+          "closing/387",
+          "closing/4466",
+          "closing/4531",
+          "closing/4676",
+          "closing/4699",
+          "closing/5568",
+          "closing/5685",
+          "closing/57",
+          "closing/570",
+          "closing/5891",
+          "closing/5965",
+          "closing/6263",
+          "closing/6612",
+          "closing/6713",
+          "closing/6783",
+          "closing/7191",
+          "closing/7302",
+          "closing/7459",
+          "closing/7581",
+          "closing/7820",
+          "closing/7941",
+          "closing/9032",
+          "rolling_tree_consensus/formal/10/16",
+          "rolling_tree_consensus/formal/15/9",
+          "rolling_tree_consensus/formal/30/13",
+          "rolling_tree_consensus/formal/5/5",
+          "rolling_tree_consensus/formal/7/18",
+          "rolling_tree_materiality/formal/11/1",
+          "rolling_tree_materiality/formal/27/4",
+          "rolling_tree_materiality/formal/37/1",
+          "rolling_tree_materiality/trial/0/2",
+          "rolling_tree_materiality/trial/3/5"
+        ],
+        "expected_off_wall_seconds": 942.6507000002183,
+        "fresh_both_sides": false
+      }
+    },
+    "network": {
+      "objects": 16,
+      "paired_settings": 32,
+      "classifications": {
+        "tie": 28,
+        "interval_agreement": 4
+      },
+      "by_group": {
+        "0.001": {
+          "tie": 12,
+          "interval_agreement": 4
+        },
+        "1e-06": {
+          "tie": 16
+        }
+      },
+      "reference_checks": 0,
+      "reference_exact": 0,
+      "archive_reproductions": 16,
+      "execution": {
+        "wall_seconds": 43.8119999999999,
+        "planned_settings": 32,
+        "remaining_settings": 0,
+        "last_completed": "asml/frontier/75",
+        "stop_reason": null,
+        "prior_wall_seconds": 4.485000000000582,
+        "remaining_budget_at_start": 1795.5149999999994
+      }
+    },
+    "F1": {
+      "objects": 22,
+      "paired_settings": 22,
+      "classifications": {
+        "tie": 13,
+        "agree": 4,
+        "false_optimum_off": 2,
+        "bound_contradiction": 1,
+        "time_limited": 2
+      },
+      "by_group": {
+        "C1": {
+          "tie": 2,
+          "agree": 3
+        },
+        "C2": {
+          "false_optimum_off": 2,
+          "agree": 1,
+          "tie": 1,
+          "bound_contradiction": 1
+        },
+        "C3": {
+          "tie": 10,
+          "time_limited": 2
+        }
+      },
+      "reference_checks": 0,
+      "reference_exact": 0,
+      "archive_reproductions": 17,
+      "execution": {
+        "wall_seconds": 2561.280999999999,
+        "planned_settings": 22,
+        "remaining_settings": 0,
+        "last_completed": "deterministic/fleet/border_congestion/A",
+        "stop_reason": null
+      }
+    }
+  },
+  "network_claims": [
+    {
+      "network": "asml",
+      "gap": 0.001,
+      "metric": "25% carbon reduction",
+      "on": {
+        "point": 1.7581503022408906,
+        "interval": [
+          1.6663383918923635,
+          1.8562636466175286
+        ]
+      },
+      "off": {
+        "point": 1.7581503022408906,
+        "interval": [
+          1.7014944653422681,
+          1.8417687695314156
+        ]
+      },
+      "overlap": true,
+      "delta": 0.0
+    },
+    {
+      "network": "asml",
+      "gap": 0.001,
+      "metric": "VSS",
+      "on": {
+        "point": 864.1841739590382,
+        "interval": [
+          820.7636954108966,
+          868.530767242999
+        ]
+      },
+      "off": {
+        "point": 890.9419499550131,
+        "interval": [
+          862.8296180638281,
+          894.0075298260126
+        ]
+      },
+      "overlap": true,
+      "delta": 26.757775995974953
+    },
+    {
+      "network": "asml",
+      "gap": 0.001,
+      "metric": "Red Sea",
+      "on": {
+        "point": 12.381550681792053,
+        "interval": [
+          12.308971124355628,
+          12.48986504318841
+        ]
+      },
+      "off": {
+        "point": 12.381550681792053,
+        "interval": [
+          12.324560092353764,
+          12.394379094044282
+        ]
+      },
+      "overlap": true,
+      "delta": 0.0
+    },
+    {
+      "network": "marvell",
+      "gap": 0.001,
+      "metric": "25% carbon reduction",
+      "on": {
+        "point": 13.12287163413246,
+        "interval": [
+          13.048873008467886,
+          13.151146292455508
+        ]
+      },
+      "off": {
+        "point": 13.12287163413246,
+        "interval": [
+          13.084848835954732,
+          13.171411670556754
+        ]
+      },
+      "overlap": true,
+      "delta": 0.0
+    },
+    {
+      "network": "marvell",
+      "gap": 0.001,
+      "metric": "VSS",
+      "on": {
+        "point": 1.7462298274040222e-10,
+        "interval": [
+          -228.40170812688302,
+          236.85441426577745
+        ]
+      },
+      "off": {
+        "point": 1.7462298274040222e-10,
+        "interval": [
+          -421.3533334415988,
+          421.35333344177343
+        ]
+      },
+      "overlap": true,
+      "delta": 0.0
+    },
+    {
+      "network": "asml",
+      "gap": 1e-06,
+      "metric": "25% carbon reduction",
+      "on": {
+        "point": 1.7581503022405354,
+        "interval": [
+          1.7581503022406464,
+          1.7581503022405354
+        ]
+      },
+      "off": {
+        "point": 1.7581503022408906,
+        "interval": [
+          1.758150302240935,
+          1.7581503022408906
+        ]
+      },
+      "overlap": false,
+      "delta": 3.552713678800501e-13
+    },
+    {
+      "network": "asml",
+      "gap": 1e-06,
+      "metric": "VSS",
+      "on": {
+        "point": 864.1841739590309,
+        "interval": [
+          864.1841739590673,
+          864.1841739590163
+        ]
+      },
+      "off": {
+        "point": 864.1841739590309,
+        "interval": [
+          864.1841739590673,
+          864.1841739590163
+        ]
+      },
+      "overlap": false,
+      "delta": 0.0
+    },
+    {
+      "network": "asml",
+      "gap": 1e-06,
+      "metric": "Red Sea",
+      "on": {
+        "point": 12.381550681792053,
+        "interval": [
+          12.38155068179212,
+          12.381550681792053
+        ]
+      },
+      "off": {
+        "point": 12.381550681792053,
+        "interval": [
+          12.38155068179212,
+          12.381550681792053
+        ]
+      },
+      "overlap": false,
+      "delta": 0.0
+    },
+    {
+      "network": "marvell",
+      "gap": 1e-06,
+      "metric": "25% carbon reduction",
+      "on": {
+        "point": 13.12287163413246,
+        "interval": [
+          13.122871634132395,
+          13.122871634132526
+        ]
+      },
+      "off": {
+        "point": 13.12287163413246,
+        "interval": [
+          13.122871634132416,
+          13.122871634132526
+        ]
+      },
+      "overlap": true,
+      "delta": 0.0
+    },
+    {
+      "network": "marvell",
+      "gap": 1e-06,
+      "metric": "VSS",
+      "on": {
+        "point": 1.7462298274040222e-10,
+        "interval": [
+          -0.4224166230414994,
+          3.4924596548080444e-10
+        ]
+      },
+      "off": {
+        "point": 1.1641532182693481e-10,
+        "interval": [
+          -2.3283064365386963e-10,
+          3.4924596548080444e-10
+        ]
+      },
+      "overlap": true,
+      "delta": -5.820766091346741e-11
+    }
+  ],
+  "diesel_margins": {
+    "off_incumbent_minus_on_bound": 31.640620693433448,
+    "off_bound_minus_archived_A": 361.58865404941025,
+    "on_bound_minus_archived_A": 361.5886540495121
+  },
+  "yard_fixed_interval": {
+    "retained_archive": [
+      "tight_space",
+      "grid_cut",
+      "sg_window"
+    ],
+    "original_interval": [
+      53131.28300574965,
+      53299.51578023184
+    ],
+    "on": [
+      53131.28300574965,
+      53299.51578023184
+    ],
+    "off": [
+      53192.5220251373,
+      53646.71191700262
+    ]
+  },
+  "findings": [
+    {
+      "id": "fixed/other designs/normal",
+      "layer": "F1",
+      "category": "false_optimum_off",
+      "gap": null,
+      "objectives": [
+        52380.798620418405,
+        52432.113651379004
+      ],
+      "direct": null
+    },
+    {
+      "id": "fixed/other designs/demand_surge",
+      "layer": "F1",
+      "category": "false_optimum_off",
+      "gap": null,
+      "objectives": [
+        52380.798623652394,
+        52406.094765675225
+      ],
+      "direct": null
+    },
+    {
+      "id": "fixed/other designs/border_congestion",
+      "layer": "F1",
+      "category": "bound_contradiction",
+      "gap": null,
+      "objectives": [
+        56029.598212730816,
+        58173.42993697228
+      ],
+      "direct": null
+    }
+  ]
+}
