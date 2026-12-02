@@ -62,6 +62,7 @@ This document provides Chinese first and English second.
 - [证据格式与复现](query_study_evidence.md)。
 - 证据归档记录：[敏感性](rolling_sensitivity_publication.md)、[预测](rolling_forecast_publication.md)、[需求分布](rolling_distribution_publication.md)。
 - 需求情景树和决策图问答的复算命令在各结果文档末尾，例如 `python -m rolling_tree verify5`、`python -m decision_graph_qa verify`。
+- [HiGHS 预处理抽查](presolve_audit.md)的逐项分类、成本区间及哈希可用 `python -m presolve_audit.run verify` 离线复算。
 
 ### 来源
 
@@ -126,6 +127,7 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 - [Evidence format and reproduction](query_study_evidence.md).
 - Evidence archive records: [sensitivity](rolling_sensitivity_publication.md), [forecasts](rolling_forecast_publication.md), [demand distributions](rolling_distribution_publication.md).
 - Replay commands for the scenario trees and decision graph QA are at the end of each result document, for example `python -m rolling_tree verify5` and `python -m decision_graph_qa verify`.
+- Replay classifications, cost intervals and hashes for the [HiGHS presolve audit](presolve_audit.md) with `python -m presolve_audit.run verify`.
 
 ### Provenance
 
