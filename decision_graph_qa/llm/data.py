@@ -43,7 +43,7 @@ PROTOCOLS = {protocol.version: protocol for protocol in (
     Protocol("v2", ROOT / "benchmark_results" / "decision_graph_qa_llm_v2",
              ROOT / "docs" / "decision_graph_qa_llm_protocol_v2.md", 2, True),
     Protocol("v3", ROOT / "benchmark_results" / "decision_graph_qa_llm_v3",
-             ROOT / "docs" / "decision_graph_qa_llm_protocol_v3.md", 3, False),
+             ROOT / "docs" / "decision_graph_qa_llm_protocol_v3.md", 3, True),
 )}
 CURRENT = "v2"
 
