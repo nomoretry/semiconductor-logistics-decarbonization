@@ -12,4 +12,5 @@ benchmarks/scope_misread_v1/** -text
 benchmark_results/scope_value_v1/** -text
 benchmarks/scope_value_v1/** -text
 benchmark_results/scope_seeds_v1/** -text
+benchmark_results/decision_graph_qa_llm_v3/** -text
 benchmarks/scope_seeds_v1/** -text

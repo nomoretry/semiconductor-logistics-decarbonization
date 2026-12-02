@@ -35,6 +35,25 @@ jobs:
       - name: Run offline tests, smoke replay, evidence verification and wheel checks
         run: make ci-foundation
 
+  dispatch-information:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: make sync
+      - name: Replay the frozen evidence and independently recompute all graph interventions
+        run: |
+          python -m decision_graph_qa llm-prompts replay --protocol v3
+          python -m decision_graph_qa.llm.info_removal_check --out "$RUNNER_TEMP/dispatch-information"
+
   component-study:
     runs-on: ubuntu-latest
     timeout-minutes: 20
