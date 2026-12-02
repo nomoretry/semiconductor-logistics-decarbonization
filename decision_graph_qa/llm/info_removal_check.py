@@ -208,6 +208,56 @@ def summarize(rows: list[Record]) -> Record:
     return {"graphs": 352, "graph_arms": len(rows), "arms": report}
 
 
+def _compare_value(saved: Any, fresh: Any, path: str, absolute: float = 1e-9) -> None:
+    require(type(saved) is type(fresh), f"{path}: types {type(saved).__name__} and {type(fresh).__name__}")
+    if isinstance(saved, dict):
+        require(saved.keys() == fresh.keys(), f"{path}: differing keys {saved.keys() ^ fresh.keys()}")
+        for key in sorted(saved):
+            _compare_value(saved[key], fresh[key], f"{path}.{key}", absolute)
+    elif isinstance(saved, list):
+        require(len(saved) == len(fresh), f"{path}: lengths {len(saved)} and {len(fresh)}")
+        for i, (left, right) in enumerate(zip(saved, fresh, strict=True)):
+            _compare_value(left, right, f"{path}[{i}]", absolute)
+    elif isinstance(saved, float):
+        require(abs(saved - fresh) <= absolute, f"{path}: frozen {saved}, fresh {fresh}")
+    else:
+        require(saved == fresh, f"{path}: frozen {saved!r}, fresh {fresh!r}")
+
+
+def compare_frozen(rows: list[Record], summary: Record) -> Record:
+    directory, files = verified_manifest(load_config("v3"), "ablation")
+    archive = list(read_jsonl(verify_file(directory, files, CASES)))
+    old = {(r["id"], r["arm"]): r for r in archive}
+    new = {(r["id"], r["arm"]): r for r in rows}
+    require(len(old) == len(archive) and len(new) == len(rows) and old.keys() == new.keys(),
+            f"Different graph-arm keys or duplicates: {old.keys() ^ new.keys()}")
+    changes = []
+    for key in sorted(old):
+        left, right = old[key], new[key]
+        if left["reader_action"] != right["reader_action"]:
+            require(left["reader_action"] in left["ties"] and right["reader_action"] in right["ties"],
+                    f"{key}: reader actions differ outside optimal sets")
+            changes.append({"id": key[0], "arm": key[1], "frozen": left["reader_action"],
+                            "fresh": right["reader_action"]})
+            right = dict(right, reader_action=left["reader_action"])
+        _compare_value(left, right, str(key))
+    expected = json.loads(verify_file(directory, files, SUMMARY).read_bytes())
+    counts = []
+    for arm in ARMS:
+        for field in ("reader_equals_planner", "pilot_reader_equals_planner"):
+            subset = [k for k in old if k[1] == arm and (field == "reader_equals_planner" or old[k]["pilot"])]
+            for group, value in ((old, expected), (new, summary)):
+                require(sum(group[k]["reader_action"] == group[k]["planner"] for k in subset)
+                        == value["arms"][arm][field], f"{arm}.{field}: reader count mismatch")
+            if expected["arms"][arm][field] != summary["arms"][arm][field]:
+                counts.append({"arm": arm, "field": field, "frozen": expected["arms"][arm][field],
+                               "fresh": summary["arms"][arm][field]})
+                expected["arms"][arm][field] = summary["arms"][arm][field]
+    _compare_value(expected, summary, "summary", absolute=0.0)
+    require(canonical(expected) == canonical(summary), "Summary serialization differs beyond allowed reader counts")
+    return {"graph_arms": len(old), "reader_action_differences": changes, "reader_count_differences": counts}
+
+
 def run(root: Path) -> Record:
     started = time.monotonic()
     v2 = load_config("v2")
@@ -252,7 +302,8 @@ def run(root: Path) -> Record:
     (out / "manifest.json").write_bytes(canonical({"algorithm": "SHA256", "files": {
         name: digest(out / name) for name in (CASES, SUMMARY)}}) + b"\n")
     require(time.monotonic() - started <= 1800, "A1–A7 wall clock exceeded 30 minutes")
-    return summary
+    comparison = compare_frozen(rows, summary)
+    return {**summary, "frozen_comparison": comparison}
 
 
 def replay(root: Path) -> Record:
