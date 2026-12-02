@@ -129,7 +129,7 @@ def results_root(version: str, root: Path | None) -> Path:
     if root is None:
         return PROTOCOLS[version].root
     for other in PROTOCOLS.values():
-        if (other.version != version and (other.schema_version == 3 or version == "v3")
+        if (other.version != version and (other.schema_version == 3 or PROTOCOLS[version].schema_version == 3)
                 and root.resolve().is_relative_to(other.root.resolve())):
             raise LlmError(f"The results root belongs to another protocol version than {version}")
     if any(root.resolve() == other.root.resolve() for other in PROTOCOLS.values() if other.version != version):

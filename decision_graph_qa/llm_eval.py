@@ -294,6 +294,10 @@ def _statements(args: argparse.Namespace) -> dict:
         if args.protocol == "v3":
             from .llm.info_removal_check import replay
 
+            home = PROTOCOLS["v2"].root
+            if (args.prompts.resolve() != (home / "prompts").resolve()
+                    or args.check.resolve() != (home / "statement_check").resolve()):
+                raise LlmError("Protocol v3 replay uses frozen inputs; custom --prompts or --check is unsupported")
             return replay(PROTOCOLS["v3"].root)
         return statement_check.replay(args.prompts, args.check)
     if args.prompts_command == "independent":
