@@ -146,6 +146,8 @@ def register(subparsers: argparse._SubParsersAction) -> None:
     write.add_argument("--out", type=Path, default=home / "prompts")
     for name in ("check", "replay"):
         command = statements.add_parser(name)
+        if name == "replay":
+            command.add_argument("--protocol", choices=("v2", "v3"), default=CURRENT)
         command.add_argument("--prompts", type=Path, default=home / "prompts")
         command.add_argument("--out" if name == "check" else "--check", type=Path, default=home / "statement_check")
     reading = statements.add_parser("independent", help="repeat the program written from the question texts alone")
@@ -289,6 +291,10 @@ def _statements(args: argparse.Namespace) -> dict:
     if args.prompts_command == "check":
         return statement_check.check(args.prompts, args.out)
     if args.prompts_command == "replay":
+        if args.protocol == "v3":
+            from .llm.info_removal_check import replay
+
+            return replay(PROTOCOLS["v3"].root)
         return statement_check.replay(args.prompts, args.check)
     if args.prompts_command == "independent":
         from .llm import independent_reading
@@ -309,10 +315,16 @@ def dispatch(args: argparse.Namespace) -> None:
     else:
         config = load_config(args.protocol)
         args.root = results_root(args.protocol, args.root)
+        if config["schema_version"] == 3 and (args.command == "llm-batch" or getattr(args, "check", False)):
+            raise LlmError("Protocol v3 accepts only synchronous pilot dispatch")
         if args.command == "llm-run":
             result = _run(config, args)
         elif args.command == "llm-batch":
             result = _batch(config, args)
+        elif config["schema_version"] == 3:
+            from .llm.score_v3 import score_pilot
+
+            result = score_pilot(args.root, config, args.phase, args.arm, _size(args))
         else:
             from .llm.score import score
 
