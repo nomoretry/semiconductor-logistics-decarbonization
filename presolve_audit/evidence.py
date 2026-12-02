@@ -6,6 +6,27 @@ from presolve_audit.core import OUT, SPEC, check, classify, guarded_path, read, 
 from presolve_audit.tree import lines
 
 
+def load_checkpoint(directory):
+    checkpoint = read(directory / "r1_checkpoint.json")
+    for name in ("execution.json", "records.jsonl", "calls.jsonl"):
+        check(sha(guarded_path(directory, name)) == checkpoint["sha256"][name], name + " checkpoint SHA256")
+    rows = list(lines(directory / "records.jsonl"))
+    comparisons = [r for r in rows if r["kind"] == "comparison"]
+    check(all(r["layer"] == "R1" for r in rows) and len({r["id"] for r in comparisons}) == len(comparisons) == 10493,
+          "R1 checkpoint coverage")
+    check(Counter(map(classify, comparisons)) == checkpoint["categories"], "R1 checkpoint classifications")
+    refs = [r for r in rows if r["kind"] == "reference"]
+    check(len(refs) == 50 and all(reproduction(r["original"], r["on"], r["purpose"]) for r in refs),
+          "R1 checkpoint reproduction")
+    return checkpoint, rows
+
+
+def bundle_files(after_r1):
+    base = ("records.jsonl", "calls.jsonl", "execution.json")
+    continuation = ("r1_checkpoint.json", *("continuation_" + k for k in base)) if after_r1 else ()
+    return (*base, *continuation, "summary.json")
+
+
 def summarize(rows, execution):
     layers = {}
     for layer in ("R1", "network", "F1"):
@@ -48,12 +69,21 @@ def summarize(rows, execution):
 def verify(directory=OUT):
     manifest = read(directory / "manifest.json")
     check(manifest["protocol_sha256"] == sha(SPEC), "protocol SHA256")
-    for name in ("records.jsonl", "calls.jsonl", "execution.json", "summary.json"):
+    after_r1 = manifest.get("after_r1", False)
+    for name in bundle_files(after_r1):
         check(sha(guarded_path(directory, name)) == manifest["sha256"][name], name + " SHA256")
-    rows = list(lines(directory / "records.jsonl"))
-    summary = summarize(rows, read(directory / "execution.json"))
+    prefix = "continuation_" if after_r1 else ""
+    rows = load_checkpoint(directory)[1] if after_r1 else []
+    new = list(lines(directory / (prefix+"records.jsonl")))
+    if after_r1:
+        check(all(r["layer"] in ("network", "F1") for r in new), "unexpected continuation layer")
+        check(len(new) == len({(r["layer"], r["id"], r.get("gap")) for r in new}), "duplicate continuation setting")
+    summary = summarize(rows + new, read(directory / (prefix+"execution.json")))
     check(summary == read(directory / "summary.json"), "summary replay")
-    for call in lines(directory / "calls.jsonl"):
+    calls = list(lines(directory / "calls.jsonl"))
+    if after_r1:
+        calls.extend(lines(directory / "continuation_calls.jsonl"))
+    for call in calls:
         if "options" in call:
             check(call["options"]["presolve"] is (call["side"] == "on"), "SciPy option replay")
         else:
