@@ -1,6 +1,7 @@
 """Offline gates for the registered information interventions. Run as a module to build the evidence."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import time
@@ -268,4 +269,7 @@ def replay(root: Path) -> Record:
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(PROTOCOLS["v3"].root), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=PROTOCOLS["v3"].root,
+                        help="fresh output directory for a full offline replication")
+    print(json.dumps(run(parser.parse_args().out), indent=2))

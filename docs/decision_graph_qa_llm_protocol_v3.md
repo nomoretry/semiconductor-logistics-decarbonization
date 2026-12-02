@@ -1,4 +1,5 @@
 # 发运信息消融试点协议 v3 / Dispatch information ablation pilot protocol v3
+Protocol config SHA256: 208dbf339ad818a1109cac7919d089eb9b41e9807a7de0678874da1f5b9b3204
 
 本文先中文、后英文。The Chinese protocol precedes the English version.
 
