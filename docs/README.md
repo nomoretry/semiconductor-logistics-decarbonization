@@ -56,7 +56,7 @@ This document provides Chinese first and English second.
 - 查询规划：[规模审计](decision_scale.md)（仅中文）、[计算预算](query_budget_results.md)（仅中文）、[BC](query_policy_results.md)（仅中文）、[PPO](query_ppo_results.md)、[多种子开发](query_study_development_results.md)、[冻结千题](query_final_results.md)、[组件对照](query_components_results.md)。
 - 滚动库存：[基线](rolling_inventory_results.md)、[敏感性](rolling_sensitivity_results.md)、[预测](rolling_forecast_results.md)、[需求分布](rolling_distribution_results.md)、[有限情景追索](rolling_recourse_results.md)。
 - 需求情景树：[总结：需求关联是否改善滚动发运](rolling_tree_summary.md)（最终回答与五个阶段）；[v1 开发试跑](rolling_tree_pilot.md)、[v2 开发试跑](rolling_tree_pilot_v2.md)、[首期稳定性](rolling_tree_stability.md)、[实质性与三树选择](rolling_tree_consensus.md)、[闭环收尾检验](rolling_tree_closing_test.md)。
-- 决策图问答：[数据集](decision_graph_qa.md)（880 张图、27,280 题）、[离线评测与信息价值](decision_graph_qa_eval.md)、[真实模型评测](decision_graph_qa_llm.md)（题目 v2 的验收和 96 次试点）。
+- 决策图问答：[数据集](decision_graph_qa.md)（880 张图、27,280 题）、[离线评测与信息价值](decision_graph_qa_eval.md)、[真实模型评测](decision_graph_qa_llm.md)（题目 v2 的验收和 96 次试点）、[信息消融试点](decision_graph_qa_llm_info_removal.md)（三类信息各 32 次）。
 
 ### 复现与证据
 
@@ -122,7 +122,7 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 - Query planning: [scale audit](decision_scale.md) (Chinese only), [computation budgets](query_budget_results.md) (Chinese only), [BC](query_policy_results.md) (Chinese only), [PPO](query_ppo_results.md), [multi-seed development](query_study_development_results.md), [frozen 1,000 contexts](query_final_results.md), [components](query_components_results.md).
 - Rolling inventory: [baselines](rolling_inventory_results.md), [sensitivity](rolling_sensitivity_results.md), [forecasts](rolling_forecast_results.md), [demand distributions](rolling_distribution_results.md), [finite-support recourse](rolling_recourse_results.md).
 - Scenario trees: [summary: does demand dependence improve rolling dispatch?](rolling_tree_summary.md) (the answer and all five stages); [v1 development pilot](rolling_tree_pilot.md), [v2 development pilot](rolling_tree_pilot_v2.md), [first-action stability](rolling_tree_stability.md), [materiality and three-tree selection](rolling_tree_consensus.md), [closing test](rolling_tree_closing_test.md).
-- Decision graph QA: [dataset](decision_graph_qa.md) (880 graphs, 27,280 questions), [offline evaluation and information value](decision_graph_qa_eval.md), [model evaluation](decision_graph_qa_llm.md) (acceptance of the v2 questions and the 96-call pilot).
+- Decision graph QA: [dataset](decision_graph_qa.md) (880 graphs, 27,280 questions), [offline evaluation and information value](decision_graph_qa_eval.md), [model evaluation](decision_graph_qa_llm.md) (acceptance of the v2 questions and the 96-call pilot), [information ablation pilot](decision_graph_qa_llm_info_removal.md) (32 calls for each of three kinds of information).
 
 ### Reproduction and evidence
 
