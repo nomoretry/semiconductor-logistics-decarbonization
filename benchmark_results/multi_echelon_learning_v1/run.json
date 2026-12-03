@@ -1,0 +1,11 @@
+{
+  "wall_seconds": 1051.3439775,
+  "processes": 4,
+  "methods": [
+    "ippo",
+    "mappo"
+  ],
+  "seeds_per_method": 10,
+  "environment_periods_per_seed": 1000000,
+  "environment_periods_total": 20000000
+}

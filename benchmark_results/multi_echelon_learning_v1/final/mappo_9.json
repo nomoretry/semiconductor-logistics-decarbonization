@@ -1,0 +1,7 @@
+{
+  "method": "mappo",
+  "seed": 9,
+  "environment_periods": 1000000,
+  "episodes": 5000,
+  "elapsed_seconds": 163.0452293999988
+}
