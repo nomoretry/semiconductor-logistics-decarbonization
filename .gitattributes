@@ -22,3 +22,4 @@ benchmark_results/multi_echelon_v1/** -text
 benchmark_results/multi_echelon_v2/** -text
 benchmark_results/multi_echelon_learning_v1/** -text
 benchmark_results/multi_echelon_test_v1/** -text
+benchmark_results/multi_echelon_marl_v2/** -text
