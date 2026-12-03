@@ -4,8 +4,8 @@ from __future__ import annotations
 import csv
 import json
 import time
-from concurrent.futures import ProcessPoolExecutor
-from itertools import repeat
+from functools import partial
+from multiprocessing import get_context
 from pathlib import Path
 from typing import Any
 
@@ -77,8 +77,8 @@ def gate(directory: Path, scratch: Path, workers: int) -> None:
     scratch.mkdir(parents=True, exist_ok=True)
     seeds = np.arange(2000, 2050)
     paths = np.stack([demand_path(int(seed)) for seed in seeds])
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        for seed in pool.map(solve_path, map(int, seeds), repeat(scratch)):
+    with get_context("spawn").Pool(workers) as pool:
+        for seed in pool.imap_unordered(partial(solve_path, scratch=scratch), map(int, seeds)):
             print(f"completed selection path {seed}", flush=True)
     rows = [read_json(scratch / f"{seed}.json") for seed in seeds]
     mpc_orders = np.array([row["orders"] for row in rows])
