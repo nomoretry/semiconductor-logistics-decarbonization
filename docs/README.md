@@ -37,6 +37,8 @@ This document provides Chinese first and English second.
 - 冻结协议：[同求解预算](query_budget_protocol.md)（仅中文）、[查询策略 BC](query_policy_protocol.md)（仅中文）、[查询策略 PPO](query_ppo_protocol.md)、[多种子与冻结评测](query_study_protocol.md)、[动作掩码与势函数](query_components_protocol.md)、[滚动库存](rolling_inventory_protocol.md)、[滚动敏感性](rolling_sensitivity_protocol.md)、[预测与滚动决策](rolling_forecast_protocol.md)、[需求分布](rolling_distribution_protocol.md)、[有限情景追索](rolling_recourse_protocol.md)。
 - 需求情景树的事前协议（先于运行提交，保持原文）：[开发协议 v1](rolling_tree_protocol.md)、[v2](rolling_tree_protocol_v2.md)、[首期稳定性](rolling_tree_stability_protocol.md)、[实质性与三树选择](rolling_tree_consensus_protocol.md)及其[时间预算修订](rolling_tree_consensus_protocol_amendment.md)、[闭环配对检验](rolling_tree_closing_protocol.md)及其[时间预算修订](rolling_tree_closing_protocol_amendment.md)。
 - 决策图问答的事前协议（先于运行提交，保持原文）：[数据集](decision_graph_qa_protocol.md)及其[修订](decision_graph_qa_protocol_amendment.md)、[离线评测](decision_graph_qa_eval_protocol.md)、[真实模型评测 v1（已停用）](decision_graph_qa_llm_protocol.md)、[v2](decision_graph_qa_llm_protocol_v2.md)。
+- [决策图问答 v3 发运信息消融试点协议](decision_graph_qa_llm_protocol_v3.md)规定了在途、预测和分 SKU 额度三种干预及其配对比较。
+- [v3 试点协议修订 1](decision_graph_qa_llm_protocol_v3_amendment.md)登记了分 SKU 额度的规划分解、在途线索、误读判定和分阶段记账规则。
 
 ### 数据
 
@@ -54,7 +56,7 @@ This document provides Chinese first and English second.
 - 查询规划：[规模审计](decision_scale.md)（仅中文）、[计算预算](query_budget_results.md)（仅中文）、[BC](query_policy_results.md)（仅中文）、[PPO](query_ppo_results.md)、[多种子开发](query_study_development_results.md)、[冻结千题](query_final_results.md)、[组件对照](query_components_results.md)。
 - 滚动库存：[基线](rolling_inventory_results.md)、[敏感性](rolling_sensitivity_results.md)、[预测](rolling_forecast_results.md)、[需求分布](rolling_distribution_results.md)、[有限情景追索](rolling_recourse_results.md)。
 - 需求情景树：[总结：需求关联是否改善滚动发运](rolling_tree_summary.md)（最终回答与五个阶段）；[v1 开发试跑](rolling_tree_pilot.md)、[v2 开发试跑](rolling_tree_pilot_v2.md)、[首期稳定性](rolling_tree_stability.md)、[实质性与三树选择](rolling_tree_consensus.md)、[闭环收尾检验](rolling_tree_closing_test.md)。
-- 决策图问答：[数据集](decision_graph_qa.md)（880 张图、27,280 题）、[离线评测与信息价值](decision_graph_qa_eval.md)、[真实模型评测](decision_graph_qa_llm.md)（题目 v2 的验收和 96 次试点）。
+- 决策图问答：[数据集](decision_graph_qa.md)（880 张图、27,280 题）、[离线评测与信息价值](decision_graph_qa_eval.md)、[真实模型评测](decision_graph_qa_llm.md)（题目 v2 的验收和 96 次试点）、[信息消融试点](decision_graph_qa_llm_info_removal.md)（三类信息各 32 次）。
 
 ### 复现与证据
 
@@ -102,6 +104,8 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 - Frozen protocols: [equal solver budget](query_budget_protocol.md) (Chinese only), [query-policy BC](query_policy_protocol.md) (Chinese only), [query-policy PPO](query_ppo_protocol.md), [multi-seed and frozen evaluation](query_study_protocol.md), [masks and potentials](query_components_protocol.md), [rolling inventory](rolling_inventory_protocol.md), [rolling sensitivity](rolling_sensitivity_protocol.md), [forecasts](rolling_forecast_protocol.md), [demand distributions](rolling_distribution_protocol.md), [finite-support recourse](rolling_recourse_protocol.md).
 - Scenario-tree protocols (committed before each run and kept unchanged): [development protocol v1](rolling_tree_protocol.md), [v2](rolling_tree_protocol_v2.md), [first-action stability](rolling_tree_stability_protocol.md), [materiality and three-tree selection](rolling_tree_consensus_protocol.md) with its [time budget amendment](rolling_tree_consensus_protocol_amendment.md), [paired closed-loop test](rolling_tree_closing_protocol.md) with its [time budget amendment](rolling_tree_closing_protocol_amendment.md).
 - Decision graph QA protocols (committed before each run and kept unchanged): [dataset](decision_graph_qa_protocol.md) with its [amendment](decision_graph_qa_protocol_amendment.md), [offline evaluation](decision_graph_qa_eval_protocol.md), [model evaluation v1 (withdrawn)](decision_graph_qa_llm_protocol.md), [v2](decision_graph_qa_llm_protocol_v2.md).
+- The [v3 dispatch information ablation pilot protocol](decision_graph_qa_llm_protocol_v3.md) specifies the pipeline, forecast and per-SKU allocation interventions and their paired comparisons.
+- The [v3 pilot protocol amendment](decision_graph_qa_llm_protocol_v3_amendment.md) registers the per-SKU allocation decompositions, pipeline clues, alternative readings and stage accounting rules.
 
 ### Data
 
@@ -119,7 +123,7 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 - Query planning: [scale audit](decision_scale.md) (Chinese only), [computation budgets](query_budget_results.md) (Chinese only), [BC](query_policy_results.md) (Chinese only), [PPO](query_ppo_results.md), [multi-seed development](query_study_development_results.md), [frozen 1,000 contexts](query_final_results.md), [components](query_components_results.md).
 - Rolling inventory: [baselines](rolling_inventory_results.md), [sensitivity](rolling_sensitivity_results.md), [forecasts](rolling_forecast_results.md), [demand distributions](rolling_distribution_results.md), [finite-support recourse](rolling_recourse_results.md).
 - Scenario trees: [summary: does demand dependence improve rolling dispatch?](rolling_tree_summary.md) (the answer and all five stages); [v1 development pilot](rolling_tree_pilot.md), [v2 development pilot](rolling_tree_pilot_v2.md), [first-action stability](rolling_tree_stability.md), [materiality and three-tree selection](rolling_tree_consensus.md), [closing test](rolling_tree_closing_test.md).
-- Decision graph QA: [dataset](decision_graph_qa.md) (880 graphs, 27,280 questions), [offline evaluation and information value](decision_graph_qa_eval.md), [model evaluation](decision_graph_qa_llm.md) (acceptance of the v2 questions and the 96-call pilot).
+- Decision graph QA: [dataset](decision_graph_qa.md) (880 graphs, 27,280 questions), [offline evaluation and information value](decision_graph_qa_eval.md), [model evaluation](decision_graph_qa_llm.md) (acceptance of the v2 questions and the 96-call pilot), [information ablation pilot](decision_graph_qa_llm_info_removal.md) (32 calls for each of three kinds of information).
 
 ### Reproduction and evidence
 

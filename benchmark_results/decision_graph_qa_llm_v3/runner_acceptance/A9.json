@@ -1,0 +1,47 @@
+{
+  "actual_cost_formula": "(uncached input * input rate + cache reads * cached input rate + cache writes * cache write rate + output including reasoning * output rate) / 1e6",
+  "arm": "S",
+  "completed_here": 0,
+  "configured_model": "gpt-6.2-sol",
+  "max_output_tokens": 64000,
+  "new_calls": 96,
+  "phase": "pilot",
+  "planned_calls": 96,
+  "record_only": false,
+  "reused_pilot_calls": 0,
+  "size": null,
+  "synchronous": {
+    "calls": 96,
+    "input_tokens_conservative": 148132,
+    "input_tokens_typical": 126985,
+    "output_scenarios_usd": {
+      "3000": {
+        "conservative_input": "3.176264",
+        "typical_input": "3.13397"
+      },
+      "10000": {
+        "conservative_input": "9.896264",
+        "typical_input": "9.85397"
+      },
+      "30000": {
+        "conservative_input": "29.096264",
+        "typical_input": "29.05397"
+      }
+    },
+    "prices_usd_per_m": {
+      "cache_write": "2.50",
+      "cached_input": "0.10",
+      "input": "2.00",
+      "output": "10.00"
+    },
+    "prompt_characters": 419231,
+    "prompt_tokens_conservative": 139780,
+    "prompt_tokens_typical": 119819,
+    "system_characters": 25056,
+    "system_tokens_conservative": 8352,
+    "system_tokens_typical": 7200,
+    "worst_usd": "61.736264"
+  },
+  "token_estimate": "round up combined prompt and system characters per request, at 3.5 or 3 chars/token",
+  "worst_cost_formula": "(conservative input tokens * input rate + maximum output tokens * output rate) / 1e6"
+}

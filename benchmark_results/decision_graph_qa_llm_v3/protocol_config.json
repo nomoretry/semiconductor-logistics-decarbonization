@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "sources": {
+    "dataset_manifest": "benchmark_results/decision_graph_qa_v1/manifest.json",
+    "dataset_sha256": "811d50ef61636b36bd2411f284c6ef9b69ab7e0e6696d141355315a529bc69e0",
+    "evaluation_manifest": "benchmark_results/decision_graph_qa_eval_v1/manifest.json",
+    "evaluation_sha256": "85eea72bd4a562ec792445236c0b722e8ae4fcb0c3359ee79475309988639fec",
+    "prompts_manifest": "benchmark_results/decision_graph_qa_llm_v3/prompts/manifest.json",
+    "prompts_sha256": "bf613da9e56bf91115d8175c691d74996a63b9271b1ba306671f2dd664a8e024",
+    "ablation_manifest": "benchmark_results/decision_graph_qa_llm_v3/ablation/manifest.json",
+    "ablation_sha256": "8348bdda615ffd47730264a2675988dd6995a373deb729b8e9b6f9698edf3844",
+    "v2_responses": "benchmark_results/decision_graph_qa_llm_v2/pilot_S/responses.jsonl",
+    "v2_responses_sha256": "7142c3c70bd6909e4830207e93cdca17b89639c9fbdd2e8d5d9c82aef3851e2e",
+    "v2_pilot_manifest": "benchmark_results/decision_graph_qa_llm_v2/pilot_S/manifest_pilot_S.json",
+    "v2_pilot_manifest_sha256": "e1b0aaac76b873a5723a40e282c0fcd1549d375566222f8dba36eb73af2ca973",
+    "prompt_files": {
+      "I1": "prompts_test_I1_en.jsonl.gz",
+      "I3": "prompts_test_I3_en.jsonl.gz",
+      "I5": "prompts_test_I5_en.jsonl.gz"
+    }
+  },
+  "scope": {
+    "split": "test",
+    "source": "gold",
+    "language": "en",
+    "contexts": [
+      "I1",
+      "I3",
+      "I5"
+    ],
+    "phases": [
+      "pilot"
+    ]
+  },
+  "seeds": {
+    "pilot": 984311,
+    "within_graph": 984312,
+    "bootstrap": 984301
+  },
+  "sampling": {
+    "pilot_per_group": 1,
+    "pilot_graphs": 32,
+    "full_graphs": 352
+  },
+  "arms": {
+    "S": {
+      "record_only": false,
+      "request": {
+        "model": "gpt-6.2-sol",
+        "instructions": "Answer only the question at the end of the message. Output exactly one JSON value without explanation. Use true or false for yes-or-no questions, numbers for quantities, and two-dimensional arrays of integers for matrices (rows are SKUs and columns are routes).",
+        "input": null,
+        "reasoning": {
+          "effort": "max",
+          "mode": "standard"
+        },
+        "max_output_tokens": 64000,
+        "store": false,
+        "service_tier": "default"
+      }
+    }
+  },
+  "prices": {
+    "S": {
+      "input": "2.00",
+      "cached_input": "0.10",
+      "cache_write": "2.50",
+      "output": "10.00"
+    }
+  },
+  "bootstrap_replicates": 10000,
+  "dry_output_tokens": [
+    3000,
+    10000,
+    30000
+  ],
+  "stages": [
+    {
+      "calls": 12,
+      "cumulative_max_usd": "6",
+      "max_combined_truncations_and_parse_failures": 1
+    },
+    {
+      "calls": 84,
+      "cumulative_max_usd": "15",
+      "requires_separate_approval": true
+    }
+  ],
+  "monthly_max_usd": "60"
+}

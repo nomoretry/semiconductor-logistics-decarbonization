@@ -42,6 +42,8 @@ PROTOCOLS = {protocol.version: protocol for protocol in (
              ROOT / "docs" / "decision_graph_qa_llm_protocol.md", 1, False),
     Protocol("v2", ROOT / "benchmark_results" / "decision_graph_qa_llm_v2",
              ROOT / "docs" / "decision_graph_qa_llm_protocol_v2.md", 2, True),
+    Protocol("v3", ROOT / "benchmark_results" / "decision_graph_qa_llm_v3",
+             ROOT / "docs" / "decision_graph_qa_llm_protocol_v3.md", 3, True),
 )}
 CURRENT = "v2"
 
@@ -126,6 +128,10 @@ def results_root(version: str, root: Path | None) -> Path:
     """Use the version's own results root and never another version's."""
     if root is None:
         return PROTOCOLS[version].root
+    for other in PROTOCOLS.values():
+        if (other.version != version and (other.schema_version == 3 or PROTOCOLS[version].schema_version == 3)
+                and root.resolve().is_relative_to(other.root.resolve())):
+            raise LlmError(f"The results root belongs to another protocol version than {version}")
     if any(root.resolve() == other.root.resolve() for other in PROTOCOLS.values() if other.version != version):
         raise LlmError(f"The results root belongs to another protocol version than {version}")
     return root
@@ -240,6 +246,9 @@ def _sample(config: Record, graph_order: list[str], phase: str, size: str) -> li
 
 
 def plan(config: Record, phase: str, arm: str, size: str = "full") -> list[Task]:
+    ablated = config["schema_version"] == 3
+    if ablated and (phase != "pilot" or arm != "S"):
+        raise LlmError("Protocol v3 accepts only pilot S")
     if phase not in ("smoke", "pilot", "main", "p3") or size not in ("full", "half"):
         raise LlmError("Unsupported phase or main sample size")
     if phase != "main" and size != "full":
@@ -250,7 +259,7 @@ def plan(config: Record, phase: str, arm: str, size: str = "full") -> list[Task]
     if phase == "smoke":
         contexts = ["None"]
     prompts = prompts_by_graph(config, contexts)
-    anchor = prompts["None"]
+    anchor = prompts[contexts[0] if ablated else "None"]
     for mode, by_graph in prompts.items():
         if anchor.keys() != by_graph.keys() or any(anchor[g].keys() != by_graph[g].keys() for g in anchor):
             raise LlmError(f"Prompt key mismatch in {mode}")
@@ -260,7 +269,9 @@ def plan(config: Record, phase: str, arm: str, size: str = "full") -> list[Task]
     tasks = []
     for graph in selected:
         questions = list(anchor[graph])
-        if len(questions) != 7 or "B" not in questions:
+        if ablated and questions != ["B"]:
+            raise LlmError("Expected one B prompt per graph")
+        if not ablated and (len(questions) != 7 or "B" not in questions):
             raise LlmError("Expected six P3 prompts and one B prompt per graph")
         if phase == "p3":
             questions.remove("B")
