@@ -56,4 +56,4 @@ ignore_missing_imports = true
 follow_imports = "silent"
 strict = true
 # Every module of the planning engine and the planning agent type-checks strictly.
-files = ["network_planning", "planning_agent", "electric_freight"]
+files = ["network_planning", "planning_agent", "electric_freight", "multi_echelon_rl"]
