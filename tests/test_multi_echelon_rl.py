@@ -6,6 +6,7 @@ from multi_echelon_rl.environment import State, demand_path, rule
 from multi_echelon_rl.evaluation import simulate
 from multi_echelon_rl.learning import Learner
 from multi_echelon_rl.optimization import build, hindsight, mpc
+from multi_echelon_rl.replay import verify
 from multi_echelon_rl.tuning import totals
 
 
@@ -30,8 +31,9 @@ class SerialInventoryTests(unittest.TestCase):
     def test_initial_positions_and_simultaneous_order_counterexample(self) -> None:
         state = State.initial()
         # Prior to processing, the two announced internal orders are still outstanding.
-        announced = np.array([[10, 10, 0]])
-        np.testing.assert_array_equal(state.position(False) + announced, [[60, 60, 60]])
+        np.testing.assert_array_equal(state.position(False), [[50, 50, 60]])
+        np.testing.assert_array_equal(state.position(True), [[50, 100, 160]])
+        np.testing.assert_array_equal(state.previous[0, :2], [10, 10])
         state.receive_and_serve(np.array([10]))
         np.testing.assert_array_equal(state.position(False), [[50, 50, 50]])
         np.testing.assert_array_equal(state.position(True), [[50, 100, 150]])
@@ -89,6 +91,12 @@ class SerialInventoryTests(unittest.TestCase):
             cost, _ = simulate(path[None, :], lambda s, t, n=length: mpc(s, 1, t + 1, n - t), lead=2)
             self.assertGreaterEqual(cost[0], lower - 1e-6)
 
+    def test_frozen_selection_replay(self) -> None:
+        result = verify()
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["policy_paths"], 200)
+        self.assertFalse(result["gate_passed"])
+
     def test_two_episode_ppo_updates_and_frozen_evaluation(self) -> None:
         for shared in (False, True):
             learner = Learner(shared, 0)
@@ -101,3 +109,7 @@ class SerialInventoryTests(unittest.TestCase):
             orders = learner.greedy(state)
             np.testing.assert_array_equal(orders, learner.greedy(state))
             self.assertEqual(learner.stats[0].count, count)
+            for path in (np.array([10, 20, 0]), np.array([10, 0, 20])):
+                lower, _ = hindsight(path)
+                cost, _ = simulate(path[None, :], lambda s, _t, model=learner: model.greedy(s))
+                self.assertGreaterEqual(cost[0], lower - 1e-6)

@@ -15,11 +15,23 @@ def main() -> None:
     gate.add_argument("directory", type=Path)
     gate.add_argument("scratch", type=Path)
     gate.add_argument("--workers", type=int, default=4)
+    archive = commands.add_parser("archive-selection")
+    archive.add_argument("directory", type=Path)
+    commands.add_parser("verify")
     args = parser.parse_args()
+    if args.command == "verify":
+        import json
+
+        from .replay import verify
+
+        print(json.dumps(verify(), sort_keys=True))
+        return
     from . import study
 
     if args.command == "tune":
         study.tune(args.directory, args.method)
+    elif args.command == "archive-selection":
+        study.archive_selection(args.directory)
     else:
         study.gate(args.directory, args.scratch, args.workers)
 

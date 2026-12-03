@@ -112,3 +112,44 @@ def gate(directory: Path, scratch: Path, workers: int) -> None:
         "rule_difference": intervals((costs["echelon"] - costs["installation"]).astype(float)),
         "exploratory_immediate_difference": intervals((costs["immediate"] - costs["installation"]).astype(float)),
     })
+
+
+def archive_selection(directory: Path) -> None:
+    from .replay import METHODS, ROOT, digest, source_digest, trajectories
+
+    paths = trajectories(directory, "selection_demand.csv", 1)[:, :, 0]
+    metrics: dict[str, Any] = {}
+    for name in METHODS:
+        orders = trajectories(directory, f"{name}_orders.csv", 3)
+        state = State.initial(len(paths))
+        stock, owed, sent = (np.zeros_like(state.stock) for _ in range(3))
+        for t in range(paths.shape[1]):
+            _, shipments = state.receive_and_serve(paths[:, t])
+            state.place(orders[:, t])
+            stock += state.stock
+            owed += state.backlog
+            sent += shipments
+        bw, cv = [], []
+        skipped = 0
+        for path, order in zip(paths[:, 20:], orders[:, 20:], strict=True):
+            variance = float(np.var(path))
+            skipped += int(variance == 0)
+            bw.append([float(np.var(q)) / variance if variance else None for q in order.T])
+            cv.append([float(np.std(q) / np.mean(q)) if np.any(q) else None for q in order.T])
+        result: dict[str, Any] = {"stock": stock.tolist(), "backlog": owed.tolist(), "shipments": sent.tolist(),
+                                  "bw": bw, "cv": cv, "omitted_bw_paths": skipped}
+        for key in ("bw", "cv"):
+            columns = list(zip(*result[key], strict=True))
+            result[f"mean_{key}"] = [float(np.mean([x for x in col if x is not None]))
+                                     if any(x is not None for x in col) else None for col in columns]
+        result["missing_cv"] = [col.count(None) for col in zip(*cv, strict=True)]
+        metrics[name] = result
+    write_json(directory / "metrics.json", metrics)
+    files = sorted(p for p in directory.iterdir() if p.name != "manifest.json")
+    sources = [*sorted((ROOT / "multi_echelon_rl").glob("*.py")), ROOT / "docs" / "multi_echelon_protocol.md",
+               ROOT / "tests" / "test_multi_echelon_rl.py"]
+    write_json(directory / "manifest.json", {"sha256": {p.name: digest(p) for p in files},
+               "source_sha256": {p.relative_to(ROOT).as_posix(): source_digest(p) for p in sources}})
+    sizes = [p.stat().st_size for p in directory.iterdir()]
+    if max(sizes) > 5_000_000 or sum(sizes) > 20_000_000:
+        raise ValueError("evidence size limit exceeded")
