@@ -1,0 +1,176 @@
+{
+  "schema": "presolve_audit_v1",
+  "source_revision": "5adf049",
+  "scope": "Static reconstruction at archived inputs. Do not generate new trajectories. Keep results for the two HiGHS versions separate.",
+  "budgets": {
+    "workers": 4,
+    "start_method": "spawn",
+    "seed": 20261203,
+    "layer_wall_seconds": [
+      10800,
+      1800,
+      9000
+    ],
+    "total_solve_wall_seconds": 21600,
+    "total_wall_seconds": 28800,
+    "progress_seconds": 900,
+    "systemic_stop_count": 21
+  },
+  "switches": {
+    "tree": "Set rolling_tree.planning.milp in the worker and record actual options.",
+    "inventory": "Set rolling_inventory.planning.milp separately for B1 and LB.",
+    "network": "Install a worker-local pulp.HiGHS adapter for both the MILP and the fixed-activation LP.",
+    "fleet": "Pass highs_options only on the off side to the current solve. Read the actual option from the solved problem.",
+    "archive": "Independent exec of git show b2ceb2b:electric_freight/fleet.py bytes for each side; verify SHA256. Off substitutes a subclass only for archived.StartedHiGHS, adding presolve=off in __init__. On keeps original class. Do not patch pulp.HiGHS or current fleet. Abort if A uses the direct pulp.HiGHS path."
+  },
+  "settings": {
+    "scipy": "True or explicitly recorded original default on; False off",
+    "pulp": "getOptionValue('presolve'): choose/off after every solve, including auxiliary LPs",
+    "direct": "highspy 1.15.1; record getOptionValue('presolve') for both sides"
+  },
+  "R1": {
+    "solver": "SciPy 1.17.0, HiGHS 1.8.0",
+    "time_limit": 30,
+    "reference_sample": {
+      "size": 50,
+      "eligible": "archived optimal status and wall_seconds < 20",
+      "exact": [
+        "status",
+        "objective",
+        "dual_bound",
+        "first_action"
+      ],
+      "B1_LB": "compare objective only",
+      "failure": "Any mismatch requires fresh on/off throughout R1."
+    },
+    "pilot": {
+      "size_per_stratum": 5,
+      "strata": [
+        "A1 free",
+        "A1 fixed",
+        "M1",
+        "M2:own",
+        "M2*:own",
+        "M2*:tie",
+        "B1",
+        "LB"
+      ],
+      "estimate": "sum(mean off seconds per stratum * number of objects) / 4"
+    },
+    "A1": {
+      "sources": {
+        "rolling_tree_materiality/formal": 289,
+        "rolling_tree_materiality/trial": 127,
+        "rolling_tree_consensus/formal": 957
+      },
+      "rebuild": "stability._inputs(PILOT), then stability._model at recorded seed, tier and observation; verify tree digest, fix recorded action where present; fixed jobs first."
+    },
+    "A2": {
+      "priority": [
+        "M2*:tie",
+        "M1",
+        "M2:own",
+        "M2*:own",
+        "B1",
+        "LB"
+      ],
+      "counts": [
+        1760,
+        1760,
+        1760,
+        1760,
+        1920,
+        160
+      ],
+      "rebuild": "Use closing trace observations, task and tree digests. M1 joint; both own models shuffled. Tie joins joint and shuffled, both sides using the archived own replayed objective. Filter purpose before reading (path,t,sampler_seed); require unique one-to-one pairing and exact own_bound. own_replayed_cost is optional. B1 uses the seven anchor paths; LB the task demand with paced=False."
+    }
+  },
+  "network": {
+    "solver": "PuLP 3.3.2, highspy 1.15.1",
+    "inputs": {
+      "seed": 7,
+      "skus": 12,
+      "weeks": 16,
+      "reveal_week": 3,
+      "frontier_service_level": 0.98
+    },
+    "objects": 16,
+    "impact": [
+      "asml/normal",
+      "asml/red_sea"
+    ],
+    "frontier": [
+      "baseline",
+      "75%"
+    ],
+    "stochastic": [
+      "RP",
+      "EEV",
+      "three WS per network"
+    ],
+    "gap": [
+      0.001,
+      0.000001
+    ],
+    "original_time_seconds": {
+      "impact": 60,
+      "frontier": 60,
+      "stochastic": 120
+    },
+    "tight_time_seconds": 600,
+    "derived": "Both gaps and both sides use full-precision gap-0.001 on baseline e0 and nominal WS first_stage(3). Check rounded e0 at four decimal places. Record alternative off inputs separately.",
+    "archive_check": "Reproduce the audited scientific metrics at archived precision, excluding runtime. Verify independent accounts.",
+    "intervals": "At 0.001 compare claim intervals, at 1e-6 compare points if gap reached, otherwise intervals. VSS=[EEV_lb-RP_ub,EEV_ub-RP_lb]; percent change=[100*(new_lb/base_ub-1),100*(new_ub/base_lb-1)]. Only disjoint intervals contradict."
+  },
+  "F1": {
+    "solver": "PuLP 3.3.2, highspy 1.15.1",
+    "time_limit": 900,
+    "gap": 0.001,
+    "C1": "capex_0.5: reproduce A and B step 1, B step 2, B*, C at original settings. Check compact decisions and accounting exactly and objective within 1e-5. A mismatch excludes that step and dependent steps. Fix the on schedule for B, the on step 1 transport cap and on B start for B*, and the cheaper on B/B* start for C. Check off C incumbent >= on C bound - epsilon and off C bound > archived A cost.",
+    "C2": {
+      "fixed": {
+        "HUB": [
+          "border_congestion",
+          "demand_surge"
+        ],
+        "YARD": [
+          "normal",
+          "border_congestion",
+          "demand_surge"
+        ]
+      },
+      "start": null,
+      "call": "fleet.solve directly, with fixed_first_stage, probability 1 per solve; aggregate with saved scenario weights. For YARD retain tight_space, grid_cut and sg_window archived values; replace only three audited values and bounds."
+    },
+    "C3": {
+      "revision": "b2ceb2b",
+      "source_sha256": "2e2591ba27086d6b288e14fe677e34812b5131076f82add47de9f6c968906489",
+      "objects": 12,
+      "mode": "diesel",
+      "on_gate": "Require saved first_stage, week_types, trips, accounting and objective within 1e-5 before off. Otherwise incomparable.",
+      "gap_point_cutoff": 1e-9,
+      "other_rows": "interval overlap"
+    },
+    "excluded": "Ineligible time-limited records, deterministic equivalent and continuous horizon; no reruns."
+  },
+  "comparison": {
+    "reference": "on-side objective v",
+    "epsilon": {
+      "R1": "1e-7 + 1e-6*abs(v)",
+      "USD": "0.01 + 1e-6*abs(v)"
+    },
+    "ties": "Two optimal objectives within epsilon with differing recorded first actions/plans.",
+    "limits": "One limited side: inconsistent if its incumbent beats the optimum or bound exceeds the optimum beyond epsilon. Two limited sides: check both cross incumbent >= bound - epsilon inequalities where available. Missing evidence is reported.",
+    "exceptions": "Preserve audited ValueError text for objective replay, noninteger, carbon, tie links/own bounds, fixed action and nonoptimal errors. Keep solver status, available incumbent and bound; audit implementation errors stop the run."
+  },
+  "adjudication": [
+    "Replay physical feasibility and cost (Model.replay, inventory path_cost/validate/carbon, network evaluate or fleet audit_plan).",
+    "A feasible replayed improvement over an asserted optimum beyond epsilon establishes a false optimum on the worse side, subject to the stated gap/interval rules.",
+    "A replayed feasible solution opposing an infeasibility report establishes false infeasibility.",
+    "A worse limited side stays time-limited. No direct adjudication of limited objects.",
+    "Otherwise one direct adjudication round on identical costs, integrality, bounds and constraint arrays: highspy on/off once each, 120 seconds per side. Unresolved evidence remains undetermined."
+  ],
+  "impact": "Quantify changes to materiality excess, three-tree selection and M1-M2 static decisions, network disruption/carbon premiums and VSS, fleet B-C and C-A margins or VSS/EVPI bounds. Preserve frozen results; path costs are outside the audit.",
+  "stops": "Stop the entire audit for invalid starting state or gate, need to edit frozen files, wrong actual option, audit code error, hash failure, overall budget ceiling, new dependency/network/paid service or forbidden Git history/remote operation. Stop only that layer at its wall limit or upon 21 on-side false optima/false infeasibilities, record unprocessed count, continue. No discretionary longer-time exploration planned.",
+  "outputs": "Per-object/run evidence, hash manifest, summary and solve-free replay. Count distinct objects independently of side calls, reproduction and pilot duplicates. No timing claims."
+}

@@ -1,0 +1,15 @@
+{
+  "protocol_sha256": "bb2c77afee3ef7cb05763fb9e9f8534054efe23781bb844248216a5ba30250ab",
+  "after_r1": true,
+  "sha256": {
+    "records.jsonl": "8e3ed5d6757f0f40a229bc69846c918ce95c6f2dba53bc8098fe08e9a7a41f94",
+    "calls.jsonl": "a8d3ce8714a9ff10324f4a2c6a0e257f1a54ed5777b29e79c1e405f693840c9f",
+    "execution.json": "b985b7ba20bf1bb509ec006bb4951a35cd1ccb6fcf90e78101d8e0dd49dc9280",
+    "r1_checkpoint.json": "ea6bfaad2ad26b5a9f213093592ecada07efb4ffe341b9f6f218a4ce2e51645d",
+    "continuation_records.jsonl": "b5595baedc0f381f56bf0145b44b5fb613b217b15102e521224b1b12ac3ae0d7",
+    "continuation_calls.jsonl": "01e105806e233dfbf85d8ab23e43c8c19d54e1f2238200d94066c56f0989a546",
+    "continuation_execution.json": "56277d95f5f0581c3247fbd01e75303e7e1dd6d9376ac6511749bb05c210a82c",
+    "summary.json": "29ae2f9d8d11d9b68698ef0df6e9dab7fcae5fbeefdb1c06e2b83d84d8bd16ca",
+    "network_vectors.json": "8ad00fd2af01b0d558a18da5ac85ef44b2ebab1acb51ae19ca5d8a91205dcb03"
+  }
+}

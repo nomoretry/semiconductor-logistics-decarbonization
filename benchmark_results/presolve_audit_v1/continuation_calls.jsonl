@@ -1,0 +1,117 @@
+{"id":"marvell/frontier/base/0.001","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.18699999999989814}
+{"id":"marvell/frontier/base/0.001","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.06300000000010186}
+{"id":"marvell/frontier/75/0.001","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.07800000000133878}
+{"id":"marvell/frontier/75/0.001","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.046999999998661224}
+{"id":"marvell/frontier/75/0.001","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.09399999999914144}
+{"id":"marvell/frontier/75/0.001","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.04700000000048021}
+{"id":"marvell/RP/0.001","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.2969999999986612}
+{"id":"asml/impact/normal/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.8430000000007567}
+{"id":"marvell/RP/0.001","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.15600000000085856}
+{"id":"marvell/WS/normal/0.001","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.10900000000037835}
+{"id":"marvell/WS/normal/0.001","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.06199999999989814}
+{"id":"marvell/WS/typhoon/0.001","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.2819999999992433}
+{"id":"marvell/WS/typhoon/0.001","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.0930000000007567}
+{"id":"asml/impact/normal/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.5779999999995198}
+{"id":"asml/impact/red_sea/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.43699999999989814}
+{"id":"asml/impact/red_sea/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.10900000000037835}
+{"id":"marvell/WS/border_congestion/0.001","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.1569999999992433}
+{"id":"marvell/WS/border_congestion/0.001","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.14099999999962165}
+{"id":"marvell/EEV/0.001","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.31199999999989814}
+{"id":"asml/frontier/base/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.7339999999985594}
+{"id":"asml/frontier/base/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.35900000000037835}
+{"id":"marvell/EEV/0.001","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.1720000000004802}
+{"id":"asml/frontier/75/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":1.4380000000001019}
+{"id":"asml/frontier/75/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.014999999999417923}
+{"id":"asml/frontier/75/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.5310000000008586}
+{"id":"asml/frontier/75/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.014999999999417923}
+{"id":"asml/RP/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":1.5309999999990396}
+{"id":"asml/RP/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":1.514999999999418}
+{"id":"asml/WS/normal/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.7350000000005821}
+{"id":"asml/WS/normal/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.5}
+{"id":"asml/WS/red_sea/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.2969999999986612}
+{"id":"asml/WS/red_sea/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.07899999999972351}
+{"id":"asml/WS/air_crunch/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.40600000000085856}
+{"id":"asml/WS/air_crunch/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.35900000000037835}
+{"id":"asml/EEV/0.001","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":5.343999999999141}
+{"id":"asml/EEV/0.001","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.4069999999992433}
+{"id":"asml/RP/1e-06","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":3.67200000000048}
+{"id":"marvell/EEV/1e-06","side":"on","pid":31836,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.7180000000007567}
+{"id":"marvell/EEV/1e-06","side":"off","pid":31836,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.2970000000004802}
+{"id":"marvell/RP/1e-06","side":"on","pid":16552,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":2.8440000000009604}
+{"id":"asml/RP/1e-06","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":3.75}
+{"id":"marvell/RP/1e-06","side":"off","pid":16552,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.5160000000014406}
+{"id":"asml/impact/red_sea/1e-06","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":2.4219999999986612}
+{"id":"asml/impact/red_sea/1e-06","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.14100000000144064}
+{"id":"asml/frontier/base/1e-06","side":"on","pid":16552,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":2.061999999999898}
+{"id":"asml/frontier/base/1e-06","side":"off","pid":16552,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.6560000000008586}
+{"id":"asml/impact/normal/1e-06","side":"on","pid":31836,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":6.218000000000757}
+{"id":"asml/impact/normal/1e-06","side":"off","pid":31836,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":1.1409999999996217}
+{"id":"asml/WS/red_sea/1e-06","side":"on","pid":31836,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":1.984999999998763}
+{"id":"asml/WS/red_sea/1e-06","side":"off","pid":31836,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.13999999999941792}
+{"id":"asml/WS/normal/1e-06","side":"on","pid":16552,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":5.5}
+{"id":"asml/WS/air_crunch/1e-06","side":"on","pid":31836,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":1.7189999999991414}
+{"id":"asml/WS/normal/1e-06","side":"off","pid":16552,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":1.0779999999995198}
+{"id":"asml/WS/air_crunch/1e-06","side":"off","pid":31836,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.7030000000013388}
+{"id":"asml/EEV/1e-06","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":18.09399999999914}
+{"id":"marvell/frontier/base/1e-06","side":"on","pid":16552,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.35900000000037835}
+{"id":"marvell/frontier/base/1e-06","side":"off","pid":16552,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.14099999999962165}
+{"id":"asml/EEV/1e-06","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.75}
+{"id":"marvell/WS/normal/1e-06","side":"on","pid":16552,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.5460000000002765}
+{"id":"marvell/WS/normal/1e-06","side":"off","pid":16552,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.10900000000037835}
+{"id":"marvell/frontier/75/1e-06","side":"on","pid":31836,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.8600000000005821}
+{"id":"marvell/frontier/75/1e-06","side":"on","pid":31836,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.046000000000276486}
+{"id":"marvell/frontier/75/1e-06","side":"off","pid":31836,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.4849999999987631}
+{"id":"marvell/frontier/75/1e-06","side":"off","pid":31836,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.04700000000048021}
+{"id":"marvell/WS/typhoon/1e-06","side":"on","pid":32508,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.9060000000008586}
+{"id":"marvell/WS/typhoon/1e-06","side":"off","pid":32508,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.18699999999989814}
+{"id":"marvell/WS/border_congestion/1e-06","side":"on","pid":16552,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.8909999999996217}
+{"id":"marvell/WS/border_congestion/1e-06","side":"off","pid":16552,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.09400000000096043}
+{"id":"asml/frontier/75/1e-06","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":10.25}
+{"id":"asml/frontier/75/1e-06","side":"on","pid":26820,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":0.06199999999989814}
+{"id":"asml/frontier/75/1e-06","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":1.2180000000007567}
+{"id":"asml/frontier/75/1e-06","side":"off","pid":26820,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":0.01599999999962165}
+{"id":"sensitivity/capex_0.5/A","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":8.5}
+{"id":"sensitivity/capex_0.5/A","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":6.0}
+{"id":"sensitivity/capex_0.5/step1","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":151.45299999999952}
+{"id":"sensitivity/capex_0.5/step1","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":9.25}
+{"id":"sensitivity/capex_0.5/B","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kInfeasible","seconds":2.936999999999898}
+{"id":"sensitivity/capex_0.5/B","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":6.04700000000048}
+{"id":"sensitivity/capex_0.5/B","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":33.89099999999962}
+{"id":"sensitivity/capex_0.5/B*","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":8.842999999997119}
+{"id":"sensitivity/capex_0.5/B*","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":41.31300000000192}
+{"id":"sensitivity/capex_0.5/C","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":26.81199999999808}
+{"id":"sensitivity/capex_0.5/C","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":9.75}
+{"id":"fixed/normal design/demand_surge","side":"on","pid":29964,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":58.28100000000268}
+{"id":"fixed/other designs/normal","side":"on","pid":25936,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":62.25}
+{"id":"fixed/other designs/normal","side":"off","pid":25936,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":46.18799999999828}
+{"id":"fixed/normal design/demand_surge","side":"off","pid":29964,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":57.14100000000326}
+{"id":"fixed/other designs/demand_surge","side":"on","pid":25936,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":37.4529999999977}
+{"id":"fixed/other designs/demand_surge","side":"off","pid":25936,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":13.156999999999243}
+{"id":"fixed/normal design/border_congestion","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":212.98400000000038}
+{"id":"fixed/other designs/border_congestion","side":"on","pid":9992,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":271.92199999999866}
+{"id":"fixed/normal design/border_congestion","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":146.90599999999904}
+{"id":"fixed/other designs/border_congestion","side":"off","pid":9992,"presolve":"off","status":"HighsModelStatus.kTimeLimit","seconds":905.875}
+{"id":"deterministic/base/normal/A","side":"on","pid":29964,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":9.9529999999977}
+{"id":"deterministic/base/grid_limited/A","side":"on","pid":9992,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":10.15599999999904}
+{"id":"deterministic/base/tight_space/A","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":10.390999999999622}
+{"id":"deterministic/base/border_congestion/A","side":"on","pid":25936,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":16.78099999999904}
+{"id":"deterministic/base/normal/A","side":"off","pid":29964,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":7.609000000000378}
+{"id":"deterministic/base/grid_limited/A","side":"off","pid":9992,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":10.187999999998283}
+{"id":"deterministic/base/tight_space/A","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":9.93800000000192}
+{"id":"deterministic/dense/normal/A","side":"on","pid":29964,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":11.81199999999808}
+{"id":"deterministic/base/border_congestion/A","side":"off","pid":25936,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":11.5}
+{"id":"deterministic/dense/tight_space/A","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":11.46900000000096}
+{"id":"deterministic/dense/normal/A","side":"off","pid":29964,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":8.21900000000096}
+{"id":"deterministic/dense/border_congestion/A","side":"on","pid":9992,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":20.9529999999977}
+{"id":"deterministic/dense/grid_limited/A","side":"on","pid":25936,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":10.7029999999977}
+{"id":"deterministic/dense/tight_space/A","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":22.10900000000038}
+{"id":"deterministic/dense/border_congestion/A","side":"off","pid":9992,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":11.468999999997322}
+{"id":"deterministic/fleet/normal/A","side":"on","pid":29964,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":18.59400000000096}
+{"id":"deterministic/dense/grid_limited/A","side":"off","pid":25936,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":21.562000000001717}
+{"id":"deterministic/fleet/tight_space/A","side":"on","pid":9992,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":21.15599999999904}
+{"id":"deterministic/fleet/grid_limited/A","side":"on","pid":25936,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":24.062000000001717}
+{"id":"deterministic/fleet/border_congestion/A","side":"on","pid":33228,"presolve":"choose","status":"HighsModelStatus.kOptimal","seconds":38.51599999999962}
+{"id":"deterministic/fleet/tight_space/A","side":"off","pid":9992,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":851.1870000000017}
+{"id":"deterministic/fleet/grid_limited/A","side":"off","pid":25936,"presolve":"off","status":"HighsModelStatus.kOptimal","seconds":844.7350000000006}
+{"id":"deterministic/fleet/normal/A","side":"off","pid":29964,"presolve":"off","status":"HighsModelStatus.kTimeLimit","seconds":904.7180000000008}
+{"id":"deterministic/fleet/border_congestion/A","side":"off","pid":33228,"presolve":"off","status":"HighsModelStatus.kTimeLimit","seconds":907.8130000000019}
