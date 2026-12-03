@@ -1,0 +1,7 @@
+{
+  "method": "ippo",
+  "seed": 4,
+  "environment_periods": 1000000,
+  "episodes": 5000,
+  "elapsed_seconds": 216.35303540000314
+}

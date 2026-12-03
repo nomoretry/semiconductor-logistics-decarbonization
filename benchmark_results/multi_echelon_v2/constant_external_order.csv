@@ -1,0 +1,5 @@
+period,window,fixed_external_order,minimum_window_cost
+7,8,0,290.0
+7,8,10,290.0
+7,11,0,310.0
+7,11,10,300.0

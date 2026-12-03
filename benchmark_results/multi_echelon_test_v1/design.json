@@ -1,0 +1,9 @@
+{
+  "weights_commit": "b3d0942250751fe8ec323ec88fa3c5cc8b711cf0",
+  "weights_manifest": "64eb8c255d7fcf4db1b03d9aff7d4278a4d67c0ebe8f7cc0a087d1eedf245ebe",
+  "selection_manifest": "17d0ab00335bde865808b43e643390ee7d8d38ec88b14717e4d40b6c0f90c419",
+  "first_seed": 3000,
+  "last_seed": 3049,
+  "horizon": 200,
+  "weights_per_method": 10
+}

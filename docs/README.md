@@ -39,6 +39,7 @@ This document provides Chinese first and English second.
 - 决策图问答的事前协议（先于运行提交，保持原文）：[数据集](decision_graph_qa_protocol.md)及其[修订](decision_graph_qa_protocol_amendment.md)、[离线评测](decision_graph_qa_eval_protocol.md)、[真实模型评测 v1（已停用）](decision_graph_qa_llm_protocol.md)、[v2](decision_graph_qa_llm_protocol_v2.md)。
 - [决策图问答 v3 发运信息消融试点协议](decision_graph_qa_llm_protocol_v3.md)规定了在途、预测和分 SKU 额度三种干预及其配对比较。
 - [v3 试点协议修订 1](decision_graph_qa_llm_protocol_v3_amendment.md)登记了分 SKU 额度的规划分解、在途线索、误读判定和分阶段记账规则。
+- [三级串联库存的信息共享协议](multi_echelon_protocol.md)，涵盖同时下单、信息延迟、规则调参与训练门槛。另见 [MPC 窗口与门槛修订](multi_echelon_protocol_amendment.md)。
 
 ### 数据
 
@@ -57,6 +58,7 @@ This document provides Chinese first and English second.
 - 滚动库存：[基线](rolling_inventory_results.md)、[敏感性](rolling_sensitivity_results.md)、[预测](rolling_forecast_results.md)、[需求分布](rolling_distribution_results.md)、[有限情景追索](rolling_recourse_results.md)。
 - 需求情景树：[总结：需求关联是否改善滚动发运](rolling_tree_summary.md)（最终回答与五个阶段）；[v1 开发试跑](rolling_tree_pilot.md)、[v2 开发试跑](rolling_tree_pilot_v2.md)、[首期稳定性](rolling_tree_stability.md)、[实质性与三树选择](rolling_tree_consensus.md)、[闭环收尾检验](rolling_tree_closing_test.md)。
 - 决策图问答：[数据集](decision_graph_qa.md)（880 张图、27,280 题）、[离线评测与信息价值](decision_graph_qa_eval.md)、[真实模型评测](decision_graph_qa_llm.md)（题目 v2 的验收和 96 次试点）、[信息消融试点](decision_graph_qa_llm_info_removal.md)（三类信息各 32 次）。
+- [三级库存信息共享结果](multi_echelon_results.md)，含修订门槛、20 份冻结权重、独立测试成本、牛鞭比与配对区间。
 
 ### 复现与证据
 
@@ -65,6 +67,7 @@ This document provides Chinese first and English second.
 - 证据归档记录：[敏感性](rolling_sensitivity_publication.md)、[预测](rolling_forecast_publication.md)、[需求分布](rolling_distribution_publication.md)。
 - 需求情景树和决策图问答的复算命令在各结果文档末尾，例如 `python -m rolling_tree verify5`、`python -m decision_graph_qa verify`。
 - [HiGHS 预处理抽查](presolve_audit.md)的逐项分类、成本区间及哈希可用 `python -m presolve_audit.run verify` 离线复算。
+- [修订选参证据](../benchmark_results/multi_echelon_v2/manifest.json)、[冻结权重](../benchmark_results/multi_echelon_learning_v1/manifest.json)与[独立测试证据](../benchmark_results/multi_echelon_test_v1/manifest.json)，完整复算命令为 `python -m multi_echelon_rl.final_replay verify`。
 
 ### 来源
 
@@ -106,6 +109,7 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 - Decision graph QA protocols (committed before each run and kept unchanged): [dataset](decision_graph_qa_protocol.md) with its [amendment](decision_graph_qa_protocol_amendment.md), [offline evaluation](decision_graph_qa_eval_protocol.md), [model evaluation v1 (withdrawn)](decision_graph_qa_llm_protocol.md), [v2](decision_graph_qa_llm_protocol_v2.md).
 - The [v3 dispatch information ablation pilot protocol](decision_graph_qa_llm_protocol_v3.md) specifies the pipeline, forecast and per-SKU allocation interventions and their paired comparisons.
 - The [v3 pilot protocol amendment](decision_graph_qa_llm_protocol_v3_amendment.md) registers the per-SKU allocation decompositions, pipeline clues, alternative readings and stage accounting rules.
+- [Serial inventory information-sharing protocol](multi_echelon_protocol.md) covering order timing, target search and the training gate, with its [MPC horizon amendment](multi_echelon_protocol_amendment.md).
 
 ### Data
 
@@ -124,6 +128,7 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 - Rolling inventory: [baselines](rolling_inventory_results.md), [sensitivity](rolling_sensitivity_results.md), [forecasts](rolling_forecast_results.md), [demand distributions](rolling_distribution_results.md), [finite-support recourse](rolling_recourse_results.md).
 - Scenario trees: [summary: does demand dependence improve rolling dispatch?](rolling_tree_summary.md) (the answer and all five stages); [v1 development pilot](rolling_tree_pilot.md), [v2 development pilot](rolling_tree_pilot_v2.md), [first-action stability](rolling_tree_stability.md), [materiality and three-tree selection](rolling_tree_consensus.md), [closing test](rolling_tree_closing_test.md).
 - Decision graph QA: [dataset](decision_graph_qa.md) (880 graphs, 27,280 questions), [offline evaluation and information value](decision_graph_qa_eval.md), [model evaluation](decision_graph_qa_llm.md) (acceptance of the v2 questions and the 96-call pilot), [information ablation pilot](decision_graph_qa_llm_info_removal.md) (32 calls for each of three kinds of information).
+- [Serial inventory information-sharing results](multi_echelon_results.md) with the repaired gate, twenty frozen policies, independent test costs, bullwhip ratios and paired intervals.
 
 ### Reproduction and evidence
 
@@ -132,6 +137,7 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 - Evidence archive records: [sensitivity](rolling_sensitivity_publication.md), [forecasts](rolling_forecast_publication.md), [demand distributions](rolling_distribution_publication.md).
 - Replay commands for the scenario trees and decision graph QA are at the end of each result document, for example `python -m rolling_tree verify5` and `python -m decision_graph_qa verify`.
 - Replay classifications, cost intervals and hashes for the [HiGHS presolve audit](presolve_audit.md) with `python -m presolve_audit.run verify`.
+- [Repaired gate](../benchmark_results/multi_echelon_v2/manifest.json), [frozen policies](../benchmark_results/multi_echelon_learning_v1/manifest.json) and [independent test evidence](../benchmark_results/multi_echelon_test_v1/manifest.json). Run `python -m multi_echelon_rl.final_replay verify` at the repository root.
 
 ### Provenance
 

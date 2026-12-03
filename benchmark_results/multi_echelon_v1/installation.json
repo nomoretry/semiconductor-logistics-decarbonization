@@ -1,0 +1,21 @@
+{
+  "target": [
+    43,
+    47,
+    48
+  ],
+  "training_mean_cost": 9070.1,
+  "evaluations": 15765,
+  "upper_bounds": [
+    120,
+    120,
+    120
+  ],
+  "expansions": [],
+  "demand_mean": 10.621825,
+  "demand_sd": 3.6855472686393536,
+  "zero_count": 0,
+  "twenty_count": 1624,
+  "periods": 40000,
+  "elapsed_seconds": 30.56199999999808
+}
