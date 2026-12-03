@@ -79,13 +79,20 @@ def physical_replay(demand: Int, orders: Int) -> tuple[Int, Int, Int]:
     return stock_sum, backlog_sum, ship_sum
 
 
+def gate_sources() -> list[Path]:
+    modules = ("__init__", "__main__", "environment", "evaluation", "learning", "optimization", "replay",
+               "study", "tuning")
+    return [*(ROOT / "multi_echelon_rl" / f"{name}.py" for name in modules),
+            ROOT / "docs" / "multi_echelon_protocol.md", ROOT / "docs" / "multi_echelon_protocol_amendment.md",
+            ROOT / "tests" / "test_multi_echelon_rl.py"]
+
+
 def verify(directory: Path = ARCHIVE) -> dict[str, object]:
     manifest = read(directory / "manifest.json")
     actual = {p.name: digest(p) for p in directory.iterdir() if p.name != "manifest.json"}
     if actual != manifest["sha256"]:
         raise ValueError("archive file set or SHA256 mismatch")
-    sources = [*sorted((ROOT / "multi_echelon_rl").glob("*.py")), ROOT / "docs" / "multi_echelon_protocol.md",
-               ROOT / "docs" / "multi_echelon_protocol_amendment.md", ROOT / "tests" / "test_multi_echelon_rl.py"]
+    sources = gate_sources()
     historical = directory.resolve() == WITHDRAWN
     if historical:
         if digest(directory / "manifest.json") != "12967eb971788418353d0c7444da8c6ff797bb5bfdc5bb20532f4750c0e6dee7":

@@ -115,7 +115,7 @@ def gate(directory: Path, scratch: Path, workers: int) -> None:
 
 
 def archive_selection(directory: Path) -> None:
-    from .replay import METHODS, ROOT, digest, source_digest, trajectories
+    from .replay import METHODS, ROOT, digest, gate_sources, source_digest, trajectories
 
     paths = trajectories(directory, "selection_demand.csv", 1)[:, :, 0]
     metrics: dict[str, Any] = {}
@@ -146,8 +146,7 @@ def archive_selection(directory: Path) -> None:
         metrics[name] = result
     write_json(directory / "metrics.json", metrics)
     files = sorted(p for p in directory.iterdir() if p.name != "manifest.json")
-    sources = [*sorted((ROOT / "multi_echelon_rl").glob("*.py")), ROOT / "docs" / "multi_echelon_protocol.md",
-               ROOT / "docs" / "multi_echelon_protocol_amendment.md", ROOT / "tests" / "test_multi_echelon_rl.py"]
+    sources = gate_sources()
     write_json(directory / "manifest.json", {"sha256": {p.name: digest(p) for p in files},
                "source_sha256": {p.relative_to(ROOT).as_posix(): source_digest(p) for p in sources}})
     sizes = [p.stat().st_size for p in directory.iterdir()]
