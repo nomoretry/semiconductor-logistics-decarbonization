@@ -142,3 +142,4 @@ Documents are grouped by purpose. "Chinese only" marks earlier documents; "froze
 ### Provenance
 
 - [Provenance and attribution](source_history.md). [`framework_comparison.md`](framework_comparison.md) is kept only for old links in frozen protocols.
+- Serial inventory multi-agent learning. [Protocol](multi_echelon_marl_v2_protocol.md), [critic pilot results and replay](multi_echelon_marl_v2_results.md), and [frozen evidence](../benchmark_results/multi_echelon_marl_v2/manifest.json).
