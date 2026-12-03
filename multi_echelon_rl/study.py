@@ -58,12 +58,12 @@ def solve_path(seed: int, scratch: Path) -> int:
     start = time.monotonic()
     for t, d in enumerate(path):
         state.receive_and_serve(np.array([d]))
-        orders[t] = mpc(state, seed, t + 1, len(path) - t)[0]
+        orders[t] = mpc(state, seed, t + 1, len(path) - t, single_thread=True)[0]
         state.place(orders[t][None, :])
         cost += int(state.cost()[0])
         if (t + 1) % 20 == 0:
             print(f"path {seed}, MPC period {t + 1}, {time.monotonic() - start:.1f} s", flush=True)
-    lower, lp = hindsight(path)
+    lower, lp = hindsight(path, single_thread=True)
     if cost < lower - 1e-6:
         raise ArithmeticError(f"MPC below bound on path {seed}")
     write_json(scratch / f"{seed}.json", {"orders": orders.tolist(), "cost": cost, "lower": lower, "lp": lp,
@@ -147,7 +147,7 @@ def archive_selection(directory: Path) -> None:
     write_json(directory / "metrics.json", metrics)
     files = sorted(p for p in directory.iterdir() if p.name != "manifest.json")
     sources = [*sorted((ROOT / "multi_echelon_rl").glob("*.py")), ROOT / "docs" / "multi_echelon_protocol.md",
-               ROOT / "tests" / "test_multi_echelon_rl.py"]
+               ROOT / "docs" / "multi_echelon_protocol_amendment.md", ROOT / "tests" / "test_multi_echelon_rl.py"]
     write_json(directory / "manifest.json", {"sha256": {p.name: digest(p) for p in files},
                "source_sha256": {p.relative_to(ROOT).as_posix(): source_digest(p) for p in sources}})
     sizes = [p.stat().st_size for p in directory.iterdir()]

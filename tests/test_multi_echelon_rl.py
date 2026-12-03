@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -6,7 +7,7 @@ from multi_echelon_rl.environment import State, demand_path, rule
 from multi_echelon_rl.evaluation import simulate
 from multi_echelon_rl.learning import Learner
 from multi_echelon_rl.optimization import build, hindsight, mpc
-from multi_echelon_rl.replay import verify
+from multi_echelon_rl.replay import WITHDRAWN, verify
 from multi_echelon_rl.tuning import totals
 
 
@@ -70,6 +71,47 @@ class SerialInventoryTests(unittest.TestCase):
             costs, _ = simulate(paths, lambda state, _t, v=levels, e=shared: rule(state, v, e))
             self.assertEqual(int(totals(levels[None, :], paths, shared)[0]), costs.sum())
 
+    def test_external_pulse_reaches_each_stage_at_its_due_period(self) -> None:
+        state = State.initial()
+        state.stock.fill(0)
+        state.transit.fill(0)
+        state.previous.fill(0)
+        received = []
+        for t in range(11):
+            arrivals, _ = state.receive_and_serve(np.array([int(t == 10)]))
+            received.append(arrivals[0].copy())
+            state.place(np.array([[int(t == 6), int(t == 3), int(t == 0)]]))
+        expected = np.zeros((11, 3), dtype=np.int64)
+        expected[4, 2] = expected[7, 1] = expected[10, 0] = 1
+        np.testing.assert_array_equal(received, expected)
+        self.assertEqual(int(state.backlog.sum()), 0)
+
+        # Empty post-service state: a unit due at t+10 requires an external order now.
+        state.stock.fill(0)
+        state.transit.fill(0)
+        future = np.zeros((1, 10), dtype=np.int64)
+        future[:, -1] = 1
+        model, first = build(state, future, False)
+        optimum, plan = model.solve()
+        self.assertEqual((optimum, plan[first[2]]), (0, 1))
+        model.row([(first[2], 1)], 0, 0)
+        self.assertEqual(model.solve()[0], 1)
+
+    def test_perfect_forecast_constant_mpc_orders_and_attains_hindsight(self) -> None:
+        for horizon in (11, 40):
+            demand = np.full(horizon, 10)
+            def perfect(_d: int, _seed: int, period: int, future: int, n: int = horizon) -> np.ndarray:
+                self.assertEqual(future, min(10, n - period))
+                return np.full((20, future), 10, dtype=np.int64)
+
+            with patch("multi_echelon_rl.optimization.scenarios", side_effect=perfect):
+                costs, orders = simulate(demand[None, :], lambda s, t, n=horizon: mpc(s, 1, t + 1, n - t))
+            lower, _ = hindsight(demand)
+            self.assertAlmostEqual(costs[0], lower, places=6)
+            if horizon == 40:
+                self.assertEqual(int(orders[0, :, 2].sum()), 240)
+                self.assertEqual(int(costs[0]), 570)
+
     def test_mpc_objective_matches_explicit_greedy_dispatch(self) -> None:
         state = State.initial(lead=2)
         futures = np.array([[20, 0, 20, 3], [0, 18, 8, 20]])
@@ -92,7 +134,8 @@ class SerialInventoryTests(unittest.TestCase):
             self.assertGreaterEqual(cost[0], lower - 1e-6)
 
     def test_frozen_selection_replay(self) -> None:
-        result = verify()
+        result = verify(WITHDRAWN)
+        self.assertTrue(result["withdrawn"])
         self.assertTrue(result["verified"])
         self.assertEqual(result["policy_paths"], 200)
         self.assertFalse(result["gate_passed"])

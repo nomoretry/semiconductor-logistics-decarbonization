@@ -38,16 +38,19 @@ class Model:
         self.lower_rows.append(low)
         self.upper_rows.append(high)
 
-    def solve(self, relax: bool = False) -> tuple[float, Int]:
+    def solve(self, relax: bool = False, *, single_thread: bool = False) -> tuple[float, Int]:
         matrix = coo_matrix((self.entries, (self.rows, self.cols)),
                             shape=(len(self.lower_rows), len(self.upper))).tocsc()
+        options = {"presolve": False, "mip_rel_gap": 0.0}
+        if single_thread:
+            options["threads"] = 1
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", message=r"Unrecognized options detected:.*threads",
                                     category=RuntimeWarning)
             result = milp(self.costs, integrality=None if relax else self.integer,
                           bounds=Bounds(0, self.upper),
                           constraints=LinearConstraint(matrix, self.lower_rows, self.upper_rows),
-                          options={"presolve": False, "mip_rel_gap": 0.0, "threads": 1})
+                          options=options)
         if not result.success:
             raise RuntimeError(f"HiGHS status {result.status}: {result.message}")
         return float(result.fun), np.rint(result.x).astype(np.int64)
@@ -102,7 +105,7 @@ def build(state: State, futures: Int, greedy_shipping: bool,
     return model, first
 
 
-def hindsight(demand: Int, lead: int = 4) -> tuple[float, float]:
+def hindsight(demand: Int, lead: int = 4, *, single_thread: bool = False) -> tuple[float, float]:
     # The relaxation includes period-one dispatch decisions, including service of existing internal requests.
     # A dummy preceding decision fixes the orders already in the initial state, with no associated period cost.
     state = State.initial(1, lead)
@@ -110,8 +113,8 @@ def hindsight(demand: Int, lead: int = 4) -> tuple[float, float]:
     model, first = build(state, demand[None, :], greedy_shipping=False, integer_shipments=True)
     for index in first:
         model.row([(index, 1)], 10, 10)
-    integer_cost, _ = model.solve()
-    lp_cost, _ = model.solve(relax=True)
+    integer_cost, _ = model.solve(single_thread=single_thread)
+    lp_cost, _ = model.solve(relax=True, single_thread=single_thread)
     if lp_cost > integer_cost + 1e-6:
         raise ArithmeticError("LP relaxation exceeds integer bound")
     return integer_cost, lp_cost
@@ -129,8 +132,9 @@ def scenarios(last_demand: int, path_seed: int, period: int, future: int) -> Int
     return paths
 
 
-def mpc(state: State, path_seed: int, period: int, remaining: int) -> Int:
-    future = min(7, remaining - 1)
+def mpc(state: State, path_seed: int, period: int, remaining: int, *, single_thread: bool = False) -> Int:
+    lead = state.transit.shape[2]
+    future = min(lead + 2 * (lead - 1), remaining - 1)
     if not future:
         return np.zeros((1, 3), dtype=np.int64)
     paths = scenarios(int(state.history[0, -1]), path_seed, period, future)
@@ -141,5 +145,5 @@ def mpc(state: State, path_seed: int, period: int, remaining: int) -> Int:
     # whenever any shipment was advanced. Apply upstream to downstream. Thus
     # an optimum serves greedily, and integral orders imply integral shipments.
     model, first = build(state, paths, greedy_shipping=False)
-    _, solution = model.solve()
+    _, solution = model.solve(single_thread=single_thread)
     return solution[first][None, :]

@@ -12,7 +12,8 @@ from .environment import Float, Int, demand_path
 from .evaluation import intervals
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "benchmark_results" / "multi_echelon_v1"
+WITHDRAWN = ROOT / "benchmark_results" / "multi_echelon_v1"
+ARCHIVE = ROOT / "benchmark_results" / "multi_echelon_v2"
 METHODS = ("installation", "echelon", "mpc", "immediate")
 
 
@@ -84,8 +85,12 @@ def verify(directory: Path = ARCHIVE) -> dict[str, object]:
     if actual != manifest["sha256"]:
         raise ValueError("archive file set or SHA256 mismatch")
     sources = [*sorted((ROOT / "multi_echelon_rl").glob("*.py")), ROOT / "docs" / "multi_echelon_protocol.md",
-               ROOT / "tests" / "test_multi_echelon_rl.py"]
-    if {p.relative_to(ROOT).as_posix(): source_digest(p) for p in sources} != manifest["source_sha256"]:
+               ROOT / "docs" / "multi_echelon_protocol_amendment.md", ROOT / "tests" / "test_multi_echelon_rl.py"]
+    historical = directory.resolve() == WITHDRAWN
+    if historical:
+        if digest(directory / "manifest.json") != "12967eb971788418353d0c7444da8c6ff797bb5bfdc5bb20532f4750c0e6dee7":
+            raise ValueError("withdrawn manifest differs from the original replay snapshot")
+    elif {p.relative_to(ROOT).as_posix(): source_digest(p) for p in sources} != manifest["source_sha256"]:
         raise ValueError("source SHA256 mismatch")
     selection = read(directory / "selection.json")
     metrics = read(directory / "metrics.json")
@@ -137,4 +142,4 @@ def verify(directory: Path = ARCHIVE) -> dict[str, object]:
     for name, key in (("echelon", "rule_difference"), ("immediate", "exploratory_immediate_difference")):
         np.testing.assert_allclose(intervals((costs[name] - costs["installation"]).astype(float)), selection[key])
     return {"verified": True, "selection_paths": 50, "policy_paths": 200, "gate_passed": selection["passed"],
-            "sha256_files": len(actual), "source_files": len(sources)}
+            "sha256_files": len(actual), "source_files": 0 if historical else len(sources), "withdrawn": historical}

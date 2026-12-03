@@ -19,3 +19,4 @@ benchmarks/electric_freight_v1/** -text
 benchmark_results/electric_freight_v2/** -text
 benchmarks/electric_freight_v2/** -text
 benchmark_results/multi_echelon_v1/** -text
+benchmark_results/multi_echelon_v2/** -text
