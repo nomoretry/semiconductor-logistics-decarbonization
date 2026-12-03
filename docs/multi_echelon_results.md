@@ -4,11 +4,11 @@
 
 ## 中文
 
-**执行一次，合成需求。** 在 50 条独立测试路径上，回声减安装点的配对平均成本差为 **−1,484.54 [−1,611.49, −1,368.90]**。MAPPO 减 IPPO 的平均差为 **−11,090.78 [−14,417.81, −8,385.51]**，该比较同时改变 actor 的观测和 critic 的信息。
+**执行一次，合成需求。** 在 50 条独立测试路径上，回声减安装点的配对平均成本差为 **−1,484.54 [−1,611.49, −1,368.90]**：同属基准库存规则，用共享信息的回声规则每条路径少花约 1,485。滚动优化（MPC）的平均成本最低（4,321.84），两种学习方法都没有超过它；MAPPO 与回声规则的差值区间跨零。MAPPO 减 IPPO 为 −11,090.78 [−14,417.81, −8,385.51]，但事后诊断显示 IPPO 的价值网络在训练中饱和失效，这个差值主要反映 IPPO 没有训练好，不能读作共享信息的价值（见“解读”）。
 
 ### 为什么撤销并重算门槛
 
-原 8 期 MPC 在 50 条选参路径上均未向外部订货，平均成本 186,612.82。该次门槛已撤销。恒定需求 10 的确定性诊断使用 20 个完全等于未来实现的情景。外部订单在 t+4 到节点 3，经两段运输，最早在 t+7 到节点 2、t+10 到节点 1。8 期窗口只看到 t+7。固定第 7 期决策状态时，强制外部订货 0 或 10 的 8 期最优成本均为 290；11 期窗口下分别为 310、300。当终端价值为零时，短窗口没有给这笔改善零售服务的订单计入收益。[修订说明](multi_echelon_protocol_amendment.md) · [同状态固定订单对照](../benchmark_results/multi_echelon_v2/constant_external_order.csv)
+原 8 期 MPC 在 50 条选参路径上均未向外部订货，平均成本 186,612.82。该次门槛已撤销。恒定需求 10 的确定性诊断使用 20 个完全等于未来实现的情景。外部订单在 t+4 到节点 3，经两段运输，最早在 t+7 到节点 2、t+10 到节点 1。8 期窗口只看到 t+7。固定第 7 期决策状态时，强制外部订货 0 或 10 的 8 期最优成本均为 290；11 期窗口下分别为 310、300。当终端价值为零时，短窗口没有给这笔改善零售服务的订单计入收益。8 期窗口来自原协议，代码按协议实现，问题在窗口设定而不在代码。[修订说明](multi_echelon_protocol_amendment.md) · [同状态固定订单对照](../benchmark_results/multi_echelon_v2/constant_external_order.csv)
 
 修复仅将窗口扩至覆盖 t+10 的 11 期，保留零终值、期末截短、20 个情景、抽样规则、整数订单、信息条件和求解设置。在相同的 40 期确定性路径上，8 期 MPC 向外部订货 0 件、成本 3,570；11 期 MPC 从第 7 期起向外部订货，共 240 件、成本 570，与 MILP 和 LP 事后下界均相同。回声规则成本为 1,004。另以一个单位的运输脉冲核对了仿真与优化约束的到货时点。[三种策略前十期的订单、在途和积压](../benchmark_results/multi_echelon_v2/constant_first_ten.csv)
 
@@ -20,16 +20,16 @@
 
 两种方法各试算 50,000 环境期，IPPO 用时 9.824 秒、MAPPO 用时 9.273 秒。四进程加 20% 余量的预算估计为 19.10 分钟，正式训练墙钟为 17.52 分钟。IPPO 与 MAPPO 各训练种子 0–9，每个种子 1,000,000 环境期；全部 20 份最终权重、运行均值和方差及每次更新的学习曲线先冻结并提交，再首次生成 3000–3049 的 50 条测试路径。权重提交为 `b3d0942250751fe8ec323ec88fa3c5cc8b711cf0`。[训练清单](../benchmark_results/multi_echelon_learning_v1/manifest.json) · [一次性评估记录](../benchmark_results/multi_echelon_test_v1/design.json)
 
-主指标为每路径三个节点在 200 期的持有与积压成本。学习方法跨 10 个种子和同一组 50 条路径取平均。BW、CV 先在每条路径第 21–200 期计算，再对有效观测取均值。50 个事后 MILP 下界平均为 550.96，LP 与 MILP 逐路径最大目标差为 0。全部 1,200 条策略轨迹通过逐路径下界断言。相对差距报告逐路径 (C−LB)/LB，包含预知未来的价值。[逐路径指标](../benchmark_results/multi_echelon_test_v1/path_metrics.json) · [事后下界与 LP 目标](../benchmark_results/multi_echelon_test_v1/bounds.json)
+主指标为每路径三个节点在 200 期的持有与积压成本。学习方法跨 10 个种子和同一组 50 条路径取平均。BW、CV 先在每条路径第 21–200 期计算，再对有效观测取均值。50 个事后 MILP 下界平均为 550.96，LP 与 MILP 逐路径最大目标差为 0。全部 1,200 条策略轨迹通过逐路径下界断言。下界允许预知全部需求，只作诊断，不是可达成本或最优成本的参照。抽查路径 3000、3017、3037，第 21 期以后的下界成本都是 0，下界几乎全部来自开头的过渡期，所以逐路径 (C−LB)/LB 主要由初态决定、没有比较意义，下表不再列出（数值仍在 summary.json）。[逐路径指标](../benchmark_results/multi_echelon_test_v1/path_metrics.json) · [事后下界与 LP 目标](../benchmark_results/multi_echelon_test_v1/bounds.json)
 
-| 方法 | 平均系统成本 | 牛鞭比（1 / 2 / 3） | 订单变异系数（1 / 2 / 3） | 相对下界差距 |
-|---|---|---|---|---|
-| 安装点 | 9,104.26 | 1.0000 / 0.9973 / 0.9957 | 0.3270 / 0.3267 / 0.3265 | 1,944.92% |
-| 回声 | 7,619.72 | 1.0000 / 1.0000 / 1.0000 | 0.3270 / 0.3270 / 0.3270 | 1,607.07% |
-| 滚动优化 | 4,321.84 | 5.3612 / 5.5887 / 5.6559 | 0.7515 / 0.7801 / 0.7985 | 855.67% |
-| IPPO | 18,423.64 | 3.3077 / 2.7499 / 3.5076 | 0.5882 / 0.5366 / 0.6020 | 4,237.44% |
-| MAPPO | 7,332.86 | 3.5515 / 3.9935 / 3.5023 | 0.5995 / 0.6331 / 0.5928 | 1,518.51% |
-| 安装点当期订单可见（探索） | 8,990.44 | 1.0000 / 1.0256 / 1.7689 | 0.3270 / 0.3310 / 0.4282 | 1,914.60% |
+| 方法 | 平均系统成本 | 牛鞭比（1 / 2 / 3） | 订单变异系数（1 / 2 / 3） |
+|---|---|---|---|
+| 安装点 | 9,104.26 | 1.0000 / 0.9973 / 0.9957 | 0.3270 / 0.3267 / 0.3265 |
+| 回声 | 7,619.72 | 1.0000 / 1.0000 / 1.0000 | 0.3270 / 0.3270 / 0.3270 |
+| 滚动优化 | 4,321.84 | 5.3612 / 5.5887 / 5.6559 | 0.7515 / 0.7801 / 0.7985 |
+| IPPO | 18,423.64 | 3.3077 / 2.7499 / 3.5076 | 0.5882 / 0.5366 / 0.6020 |
+| MAPPO | 7,332.86 | 3.5515 / 3.9935 / 3.5023 | 0.5995 / 0.6331 / 0.5928 |
+| 安装点当期订单可见（探索） | 8,990.44 | 1.0000 / 1.0256 / 1.7689 | 0.3270 / 0.3310 / 0.4282 |
 
 所有方法的 50 条独立路径均有正需求方差。全部节点、路径和学习种子均有正的平均订单量，BW 和 CV 的缺失数均为 0。
 
@@ -61,9 +61,13 @@
 
 ### 解读、局限与下一项验收
 
-MAPPO 的平均成本比回声规则低 286.86，但其 95% 区间 [−596.96, 28.37] 同时包含两种排序。MAPPO 相对 MPC 则多花 3,011.02 [2,704.11, 3,346.28]。成本最低的 MPC 也带来最大的订单波动，三个节点牛鞭比均超过 5，而回声规则在三个节点均为 1。当前成本函数计入持有与积压，未对订单波动单独计价。种子间成本标准差，IPPO 为 4,058.42，MAPPO 为 372.36，说明在本训练预算和需求设定下 IPPO 对种子更敏感。
+**可以采信的比较。** 规则类的差值（回声 − 安装点）是本实验里最干净的信息价值估计。MAPPO 比回声规则平均低 286.86，但 95% 区间 [−596.96, 28.37] 同时包含两种排序；换 bootstrap 随机种子时区间上端在约 11.7 到 28.4 之间变动，属于边界情形。只有 10 个训练种子时，重抽种子还会略微低估种子间方差。MAPPO 相对 MPC 多花 3,011.02 [2,704.11, 3,346.28]。
 
-规则差值包含上游晚一期看到订单、订货截断和两组目标分别调参的影响。学习差值同时包含共享观测和集中 critic 的改变。此次只有一个需求过程、一套成本系数和固定的学习预算。下一项验收可在新预注册路径上固定 actor 观测只改变 critic，再固定 critic 只改变 actor 观测，沿用成本与牛鞭指标，以区分两项改变的贡献。
+**IPPO 没有训练好。** IPPO 的本地观测包含安装点规则所需的全部量，网络能表示这条规则，但 10 个种子的测试成本全部高于安装点规则（最好 14,459.40，最差 27,905.32），种子间标准差 4,058.42（MAPPO 为 372.36）。对冻结权重的事后诊断：在测试路径 3000–3009 的贪心轨迹上，30 个 IPPO critic 中有 29 个第二隐层全部饱和（|h| > 0.999），输出几乎是常数（约 −204 到 −208，标准差不超过 0.001）。这些 critic 输出层权重的绝对值之和约 200–205，正是它能输出的最大幅度，而训练中的回报目标约在 −300 到 −500，够不着。原因是协议只把奖励除以 20，回报和价值都不做标准化。critic 失效后，IPPO 实际上只用蒙特卡罗回报学习，没有依赖状态的基线。MAPPO 的 critic 仍随状态变化（标准差 10–13.6），但也有 43%–75% 的单元饱和。因此 MAPPO − IPPO 的 −11,090.78 主要反映 IPPO 的训练失败；“IPPO 劣于规则”也不能当作只用本地信息学不好的证据。学习曲线（随机策略、每次更新的路径不同）上，IPPO 有 8/10 个种子到预算用完时仍在缓慢下降。
+
+**订单波动。** MPC 三个节点的牛鞭比都超过 5，但这主要是情景抽样噪声，不是成本与波动之间的取舍。下游节点的订单大多照抄上游三期前的订单（节点 2 有 99.8% 的期等于节点 3 三期前的订单，节点 1 有 88.5% 等于节点 2 三期前的订单；50 条测试路径第 4–200 期合计），真正起作用的只有外部订单；而外部订单只影响窗口最后一期的零售成本，目标对它几乎是平的。事后诊断：路径 3000 第 39 期固定外部订单为 0–20 件时，最优窗口目标只在 155.1–157.7 之间；同一状态换 10 组情景种子，外部订单在 0–17 件之间变化。MAPPO 的牛鞭比也有 3.5–4.0，回声规则为 1。成本函数只计持有与积压，没有对订单波动单独计价。
+
+**局限与下一项验收。** 规则差值包含上游晚一期看到订单、订货截断和两组目标分别调参的影响。此次只有一个需求过程、一套成本系数和固定的学习预算。上述诊断是对冻结权重和存档轨迹的事后检查，没有改变任何已报告的数字。下一项验收：在新预注册路径上加入回报或价值标准化，并用固定评估路径画学习曲线；先确认 IPPO 至少达到同信息规则的水平，再分别固定 actor 观测只改变 critic、固定 critic 只改变 actor 观测，沿用成本与牛鞭指标；MPC 可用跨期共用随机数或更多情景去掉订单噪声。
 
 全量回归中出现过 HiGHS status 4。受控复现表明，先前求解已用 8 个线程初始化进程调度器，再要求 1 个线程会使模型在开始求解前报错。共享进程现沿用已初始化的调度器，独立实验工作进程固定为 1 个线程。重算门槛前的 647 项全量测试与最终的 649 项全量测试均只留下原基线的 17 条失败或错误（8 failures、9 errors），逐项同序一致。新增的 12 项测试单独运行全部通过，用时 3.057 秒，Ruff 与严格类型检查通过。
 
@@ -78,11 +82,11 @@ python -m multi_echelon_rl.final_replay verify
 
 ## English
 
-**Executed once, synthetic demand.** Across 50 independent test paths, the paired mean cost difference for echelon minus installation was **−1,484.54 [−1,611.49, −1,368.90]**. MAPPO minus IPPO was **−11,090.78 [−14,417.81, −8,385.51]**. The latter comparison changes both actor observations and critic information.
+**Executed once, synthetic demand.** Across 50 independent test paths, the paired mean cost difference for echelon minus installation was **−1,484.54 [−1,611.49, −1,368.90]**: within the base-stock family, the echelon rule with shared information cost about 1,485 less per path. Rolling optimization (MPC) had the lowest mean cost (4,321.84), and neither learning method beat it; the MAPPO–echelon interval includes zero. MAPPO minus IPPO was −11,090.78 [−14,417.81, −8,385.51], but a post-hoc diagnosis shows that the IPPO value networks saturated during training. This difference mainly reflects IPPO's failure to train and cannot be read as the value of shared information (see Interpretation).
 
 ### Why the gate was withdrawn and rerun
 
-The original eight-period MPC never ordered externally on any of the 50 selection paths and averaged 186,612.82 in cost. Its gate was withdrawn. The deterministic diagnostic used demand of 10 and 20 scenarios equal to the true future. An external order arrives at stage 3 at t+4, stage 2 at t+7 and retail at t+10 at the earliest. The eight-period window ends at t+7. In the same period-seven decision state, forcing external orders of zero or ten gave minimum window costs of 290 in both cases. With eleven periods the corresponding costs were 310 and 300. Under zero salvage, the shorter window failed to credit the retail benefit of that order. [Amendment](multi_echelon_protocol_amendment.md) · [Fixed-order comparison](../benchmark_results/multi_echelon_v2/constant_external_order.csv)
+The original eight-period MPC never ordered externally on any of the 50 selection paths and averaged 186,612.82 in cost. Its gate was withdrawn. The deterministic diagnostic used demand of 10 and 20 scenarios equal to the true future. An external order arrives at stage 3 at t+4, stage 2 at t+7 and retail at t+10 at the earliest. The eight-period window ends at t+7. In the same period-seven decision state, forcing external orders of zero or ten gave minimum window costs of 290 in both cases. With eleven periods the corresponding costs were 310 and 300. Under zero salvage, the shorter window failed to credit the retail benefit of that order. The eight-period window came from the original protocol and the code implemented it as specified; the fault lay in the window specification, not the code. [Amendment](multi_echelon_protocol_amendment.md) · [Fixed-order comparison](../benchmark_results/multi_echelon_v2/constant_external_order.csv)
 
 The correction extended the window to eleven periods through t+10, retaining zero salvage, end-of-episode truncation, twenty scenarios, sampling, integer orders, information and optimization settings. On the same forty-period deterministic path, eight-period MPC ordered zero externally and cost 3,570. Eleven-period MPC first ordered externally in period seven, ordered 240 units in total and cost 570, matching both the integer and LP hindsight objectives. Echelon cost 1,004. A separate one-unit pulse checked receipt timing in the simulator and optimization constraints. [Orders, transit and backlog for the first ten periods](../benchmark_results/multi_echelon_v2/constant_first_ten.csv)
 
@@ -94,16 +98,16 @@ The repaired gate was run once. Demand and the two rules' and exploratory compar
 
 The 50,000-period pilots took 9.824 seconds for IPPO and 9.273 for MAPPO. With four processes and a 20% allowance, estimated formal training time was 19.10 minutes. Measured wall time was 17.52 minutes. Both methods used seeds 0–9 and 1,000,000 environment periods per seed. All twenty final weights, observation means and variances, and per-update curves were frozen and committed before first generating test seeds 3000–3049. The checkpoint commit is `b3d0942250751fe8ec323ec88fa3c5cc8b711cf0`. [Training manifest](../benchmark_results/multi_echelon_learning_v1/manifest.json) · [One-shot evaluation record](../benchmark_results/multi_echelon_test_v1/design.json)
 
-The primary outcome sums holding and backlog over three stages and 200 periods per path. Learned policies average over ten seeds and the same fifty paths. BW and CV are computed over periods 21–200 within path, then averaged over defined observations. The fifty integer hindsight bounds averaged 550.96. The largest pathwise LP–integer difference was 0. All 1,200 policy trajectories passed the pathwise lower-bound checks. Relative gaps average (C−LB)/LB over paths and include the value of advance demand information. [Path metrics](../benchmark_results/multi_echelon_test_v1/path_metrics.json) · [Hindsight bounds](../benchmark_results/multi_echelon_test_v1/bounds.json)
+The primary outcome sums holding and backlog over three stages and 200 periods per path. Learned policies average over ten seeds and the same fifty paths. BW and CV are computed over periods 21–200 within path, then averaged over defined observations. The fifty integer hindsight bounds averaged 550.96. The largest pathwise LP–integer difference was 0. All 1,200 policy trajectories passed the pathwise lower-bound checks. The bound assumes the full demand path is known in advance. It is a diagnostic, not a reference for attainable or optimal cost. On spot-checked paths 3000, 3017 and 3037 the bound incurs zero cost after period 20, so it comes almost entirely from the initial transient. Pathwise (C−LB)/LB is therefore driven by the initial state and is not comparable across methods; the table no longer lists it (the values remain in summary.json). [Path metrics](../benchmark_results/multi_echelon_test_v1/path_metrics.json) · [Hindsight bounds](../benchmark_results/multi_echelon_test_v1/bounds.json)
 
-| Method | Mean cost | BW (1 / 2 / 3) | Order CV (1 / 2 / 3) | Gap to hindsight |
-|---|---|---|---|---|
-| Installation | 9,104.26 | 1.0000 / 0.9973 / 0.9957 | 0.3270 / 0.3267 / 0.3265 | 1,944.92% |
-| Echelon | 7,619.72 | 1.0000 / 1.0000 / 1.0000 | 0.3270 / 0.3270 / 0.3270 | 1,607.07% |
-| MPC | 4,321.84 | 5.3612 / 5.5887 / 5.6559 | 0.7515 / 0.7801 / 0.7985 | 855.67% |
-| IPPO | 18,423.64 | 3.3077 / 2.7499 / 3.5076 | 0.5882 / 0.5366 / 0.6020 | 4,237.44% |
-| MAPPO | 7,332.86 | 3.5515 / 3.9935 / 3.5023 | 0.5995 / 0.6331 / 0.5928 | 1,518.51% |
-| Immediate orders (exploratory) | 8,990.44 | 1.0000 / 1.0256 / 1.7689 | 0.3270 / 0.3310 / 0.4282 | 1,914.60% |
+| Method | Mean cost | BW (1 / 2 / 3) | Order CV (1 / 2 / 3) |
+|---|---|---|---|
+| Installation | 9,104.26 | 1.0000 / 0.9973 / 0.9957 | 0.3270 / 0.3267 / 0.3265 |
+| Echelon | 7,619.72 | 1.0000 / 1.0000 / 1.0000 | 0.3270 / 0.3270 / 0.3270 |
+| MPC | 4,321.84 | 5.3612 / 5.5887 / 5.6559 | 0.7515 / 0.7801 / 0.7985 |
+| IPPO | 18,423.64 | 3.3077 / 2.7499 / 3.5076 | 0.5882 / 0.5366 / 0.6020 |
+| MAPPO | 7,332.86 | 3.5515 / 3.9935 / 3.5023 | 0.5995 / 0.6331 / 0.5928 |
+| Immediate orders (exploratory) | 8,990.44 | 1.0000 / 1.0256 / 1.7689 | 0.3270 / 0.3310 / 0.4282 |
 
 Demand variance was positive on all 50 paths. Every stage, path and learning seed had positive mean orders. No BW or CV value was missing.
 
@@ -135,9 +139,13 @@ Differences subtract the second method from the first. Negative values favor the
 
 ### Interpretation, limits and next acceptance condition
 
-MAPPO averaged 286.86 less than the echelon rule, but the 95% interval [−596.96, 28.37] includes both rankings. MAPPO cost 3,011.02 more than MPC [2,704.11, 3,346.28]. The lowest-cost method, MPC, also produced the largest order variability. Its three bullwhip ratios all exceeded five, whereas echelon had a ratio of one at every stage. The objective prices holding and backlog and gives order variability no separate charge. Between-seed cost SD was 4,058.42 for IPPO and 372.36 for MAPPO, indicating greater IPPO seed sensitivity under the fixed budget and demand process.
+**Comparisons that hold.** The rule difference (echelon − installation) is the cleanest estimate of information value in this experiment. MAPPO averaged 286.86 less than the echelon rule, but the 95% interval [−596.96, 28.37] includes both rankings; across bootstrap seeds its upper end moves between about 11.7 and 28.4, a borderline case. With only ten training seeds, resampling seeds also slightly understates between-seed variance. MAPPO cost 3,011.02 more than MPC [2,704.11, 3,346.28].
 
-The rule comparison includes delayed upstream order visibility, truncation and separately tuned targets. The learning comparison changes shared observations and critic centralization together. The experiment covers one demand process, one cost structure and one learning budget. A next acceptance condition is to hold actor observations fixed while varying the critic, then keep the critic fixed while varying actor observations on newly registered paths, measuring both cost and bullwhip.
+**IPPO did not train.** IPPO's local observation contains every quantity the installation rule uses, so the network can represent that rule. Yet all ten seeds cost more than the installation rule on test (best 14,459.40, worst 27,905.32), with a between-seed SD of 4,058.42 (372.36 for MAPPO). A post-hoc diagnosis of the frozen weights on greedy trajectories over test paths 3000–3009: in 29 of the 30 IPPO critics every second-layer unit is saturated (|h| > 0.999) and the output is almost constant (about −204 to −208, SD at most 0.001). The absolute output-layer weights of these critics sum to about 200–205, the largest magnitude they can produce, while training return targets lay around −300 to −500, out of reach. The protocol only divides rewards by 20 and normalizes neither returns nor values. With the critics saturated, IPPO effectively learned from Monte Carlo returns without a state-dependent baseline. MAPPO's critic still varies with the state (SD 10–13.6), although 43%–75% of its units are saturated. MAPPO − IPPO of −11,090.78 therefore mainly reflects IPPO's training failure, and IPPO falling short of the rules is not evidence that local information cannot be learned from. On the learning curves (stochastic policy, different paths at each update), 8 of 10 IPPO seeds were still slowly improving when the budget ran out.
+
+**Order variability.** MPC's bullwhip ratios exceed five at all three stages, but this is mainly scenario sampling noise rather than a trade-off between cost and variability. Downstream orders mostly copy the upstream order from three periods earlier (stage 2 equals stage 3's order of three periods before in 99.8% of periods, stage 1 equals stage 2's in 88.5%, over periods 4–200 of the 50 test paths), so the external order is the only decision that matters. It affects only retail cost in the last window period, and the objective is nearly flat in it. Post-hoc diagnosis: in period 39 of path 3000, fixing the external order at 0–20 units changes the optimal window objective only between 155.1 and 157.7; with ten different scenario seeds in the same state, the external order ranges from 0 to 17. MAPPO's bullwhip ratios are also 3.5–4.0, against one for echelon. The objective prices holding and backlog and gives order variability no separate charge.
+
+**Limits and next acceptance condition.** The rule comparison includes delayed upstream order visibility, truncation and separately tuned targets. The experiment covers one demand process, one cost structure and one learning budget. The diagnoses above are post-hoc checks of the frozen weights and archived trajectories and change no reported number. Next acceptance condition: on newly registered paths, add return or value normalization and plot learning curves on fixed evaluation paths; first confirm that IPPO at least matches the rule with the same information, then hold actor observations fixed while varying the critic and hold the critic fixed while varying actor observations, measuring both cost and bullwhip; MPC can use common random numbers across periods or more scenarios to remove order noise.
 
 A controlled reproduction traced the full-suite HiGHS status 4 errors to requesting one thread after another solve had initialized the process scheduler with eight. Shared-process calls now inherit the scheduler, while independent experiment workers request one thread. Both the 647-test pre-gate run and the final 649-test run matched all 17 baseline entries in order (eight failures and nine errors). All twelve new tests passed independently in 3.057 seconds. Ruff and strict type checking passed.
 
